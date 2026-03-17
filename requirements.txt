@@ -1,0 +1,4 @@
+# 네이버 블로그 SEO 전략 도구
+# Python 3.10+ 필요
+# 표준 라이브러리만 사용 (추가 설치 불필요)
+# urllib, hmac, hashlib, json, dataclasses - 모두 내장 모듈
