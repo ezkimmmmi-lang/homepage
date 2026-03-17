@@ -10,13 +10,13 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --rose:    #D4621A;
-      --rose-lt: #E89B60;
+      --rose:    #9B7B6F;
+      --rose-lt: #C4A098;
       --cream:   #F7EFE9;
       --warm-wh: #FDFAF8;
       --brown:   #3D2B26;
       --mid:     #7A5C54;
-      --line:    #F0DDD0;
+      --line:    #E8D8D2;
     }
 
     body {
@@ -375,15 +375,15 @@
     #c8 .label { color: rgba(255,255,255,.6); }
     #c8 .big { color: #fff; font-size: 24px; }
     #c8 .sub { color: rgba(255,255,255,.8); }
-    #c8 .contact-info {
-      margin-top: 22px;
-      font-size: 11px;
-      color: rgba(255,255,255,.7);
-      letter-spacing: .04em;
-      line-height: 1.6;
+    #c8 .cta-btns {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 260px;
     }
     #c8 .cta-btn {
-      margin-top: 10px;
       background: #fff;
       color: var(--rose);
       font-weight: 700;
@@ -539,8 +539,10 @@
         <p class="label">Contact</p>
         <h2 class="big">상세페이지는<br>설명이 아니라<br>설득이에요</h2>
         <p class="sub">순서 하나, 문장 하나가<br>그 차이를 만들어요<br><br>농산물·식품류 상세페이지<br>기획부터 디자인까지 함께합니다</p>
-        <p class="contact-info">Insta. @mimimdesign &nbsp;|&nbsp; Blog. 기록하는 디자이너 김미밈</p>
-        <button class="cta-btn">mimim design</button>
+        <div class="cta-btns">
+          <button class="cta-btn">Insta. @mimimdesign</button>
+          <button class="cta-btn">Blog. 기록하는 디자이너 김미밈</button>
+        </div>
         <p class="hashtags">
           #레드향 #레드향상세페이지 #스마트스토어상세페이지<br>
           #과일상세페이지 #농산물상세페이지 #상세페이지디자인 #1인셀러
