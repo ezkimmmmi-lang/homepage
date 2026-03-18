@@ -12,24 +12,24 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     /*
-      뉴트럴 베이지 4톤
-      --parchment : #EDE8DE  라이트 배경 (따뜻한 크림 베이지)
-      --charcoal  : #1E1B15  다크 배경 (깊고 따뜻한 차콜)
-      --sand      : #B9B0A0  레이블·구분선 (중간 베이지)
-      --stone     : #8C8275  보조 텍스트 (어두운 베이지)
+      뉴트럴 로즈 브라운 4톤
+      --parchment : #F0E6E1  라이트 배경 (따뜻한 로즈 크림)
+      --charcoal  : #241917  다크 배경 (깊은 로즈 브라운)
+      --sand      : #C2A49C  레이블·구분선 (더스티 로즈)
+      --stone     : #A07870  보조 텍스트 (뮤트 로즈 브라운)
     */
     :root {
-      --parchment: #EDE8DE;
-      --charcoal:  #1E1B15;
-      --sand:      #B9B0A0;
-      --stone:     #8C8275;
+      --parchment: #F0E6E1;
+      --charcoal:  #241917;
+      --sand:      #C2A49C;
+      --stone:     #A07870;
 
       --serif-en:   'Playfair Display', Georgia, serif;
       --pretendard: 'Pretendard Variable', 'Pretendard', -apple-system, sans-serif;
     }
 
     body {
-      background: #161210;
+      background: #1C1210;
       font-family: var(--pretendard);
       display: flex;
       flex-direction: column;
@@ -94,9 +94,9 @@
       font-size: 14px;
       font-weight: 300;
       line-height: 2;
-      color: rgba(30, 27, 21, 0.6);
+      color: rgba(36, 25, 23, 0.78);
     }
-    .dark .body-text { color: rgba(237, 232, 222, 0.5); }
+    .dark .body-text { color: rgba(240, 230, 225, 0.80); }
 
     /* ④ sub */
     .sub-text {
@@ -104,9 +104,9 @@
       font-size: 12.5px;
       font-weight: 300;
       line-height: 1.9;
-      color: rgba(30, 27, 21, 0.42);
+      color: rgba(36, 25, 23, 0.62);
     }
-    .dark .sub-text { color: rgba(237, 232, 222, 0.38); }
+    .dark .sub-text { color: rgba(240, 230, 225, 0.68); }
 
     /* ⑤ caption */
     .caption {
@@ -114,16 +114,16 @@
       font-size: 10.5px;
       font-weight: 300;
       line-height: 2;
-      color: rgba(30, 27, 21, 0.28);
+      color: rgba(36, 25, 23, 0.50);
     }
-    .dark .caption { color: rgba(237, 232, 222, 0.22); }
+    .dark .caption { color: rgba(240, 230, 225, 0.55); }
 
     /* ── 헤어라인 룰 ── */
     hr {
       border: none;
-      border-top: 0.5px solid rgba(30, 27, 21, 0.12);
+      border-top: 0.5px solid rgba(36, 25, 23, 0.15);
     }
-    .dark hr { border-top-color: rgba(237, 232, 222, 0.1); }
+    .dark hr { border-top-color: rgba(240, 230, 225, 0.16); }
 
     /* ── 유틸 ── */
     .top-bar {
@@ -180,24 +180,24 @@
     }
     .skill-item {
       padding: 14px 0;
-      border-top: 0.5px solid rgba(30, 27, 21, 0.12);
+      border-top: 0.5px solid rgba(36, 25, 23, 0.15);
       display: flex;
       align-items: center;
       gap: 10px;
       font-size: 14px;
       font-weight: 300;
-      color: rgba(30, 27, 21, 0.65);
+      color: rgba(36, 25, 23, 0.82);
     }
     .skill-item:nth-child(odd) {
       padding-right: 20px;
-      border-right: 0.5px solid rgba(30, 27, 21, 0.12);
+      border-right: 0.5px solid rgba(36, 25, 23, 0.15);
     }
     .skill-item:nth-child(even) {
       padding-left: 20px;
     }
     .skill-item:nth-child(3),
     .skill-item:nth-child(4) {
-      border-bottom: 0.5px solid rgba(30, 27, 21, 0.12);
+      border-bottom: 0.5px solid rgba(36, 25, 23, 0.15);
     }
 
 
@@ -223,14 +223,14 @@
     }
     .prob-item {
       padding: 13px 0;
-      border-top: 0.5px solid rgba(237, 232, 222, 0.1);
+      border-top: 0.5px solid rgba(240, 230, 225, 0.16);
       display: grid;
       grid-template-columns: 16px 1fr;
       gap: 14px;
       align-items: baseline;
     }
     .prob-item:last-child {
-      border-bottom: 0.5px solid rgba(237, 232, 222, 0.1);
+      border-bottom: 0.5px solid rgba(240, 230, 225, 0.16);
     }
     .prob-num {
       font-family: var(--pretendard);
@@ -241,7 +241,7 @@
     .prob-text {
       font-size: 14px;
       font-weight: 300;
-      color: rgba(237, 232, 222, 0.58);
+      color: rgba(240, 230, 225, 0.84);
       line-height: 1.6;
     }
 
@@ -264,14 +264,14 @@
     }
     .plan-cell {
       padding: 20px 0;
-      border-top: 0.5px solid rgba(30, 27, 21, 0.12);
+      border-top: 0.5px solid rgba(36, 25, 23, 0.15);
       display: flex;
       flex-direction: column;
       gap: 7px;
     }
     .plan-cell:last-child {
       padding-left: 24px;
-      border-left: 0.5px solid rgba(30, 27, 21, 0.12);
+      border-left: 0.5px solid rgba(36, 25, 23, 0.15);
     }
     .plan-tag {
       font-size: 9px;
@@ -289,7 +289,7 @@
     .plan-desc {
       font-size: 12.5px;
       font-weight: 300;
-      color: rgba(30, 27, 21, 0.42);
+      color: rgba(36, 25, 23, 0.62);
       line-height: 1.65;
     }
 
@@ -328,10 +328,10 @@
       gap: 14px;
       align-items: baseline;
       padding: 11px 0;
-      border-top: 0.5px solid rgba(237, 232, 222, 0.1);
+      border-top: 0.5px solid rgba(240, 230, 225, 0.16);
     }
     .step-row:last-child {
-      border-bottom: 0.5px solid rgba(237, 232, 222, 0.1);
+      border-bottom: 0.5px solid rgba(240, 230, 225, 0.16);
     }
     .step-num {
       font-family: var(--pretendard);
@@ -342,12 +342,12 @@
     .step-name {
       font-size: 14px;
       font-weight: 300;
-      color: rgba(237, 232, 222, 0.7);
+      color: rgba(240, 230, 225, 0.88);
     }
     .step-note {
       font-size: 11px;
       font-weight: 300;
-      color: rgba(237, 232, 222, 0.28);
+      color: rgba(240, 230, 225, 0.55);
     }
 
 
@@ -374,7 +374,7 @@
     .copy-before-text {
       font-size: 16px;
       font-weight: 300;
-      color: rgba(30, 27, 21, 0.28);
+      color: rgba(36, 25, 23, 0.50);
       text-decoration: line-through;
       text-decoration-color: var(--sand);
     }
@@ -397,7 +397,7 @@
     .copy-note {
       font-size: 12px;
       font-weight: 300;
-      color: rgba(30, 27, 21, 0.4);
+      color: rgba(36, 25, 23, 0.60);
       line-height: 1.7;
     }
 
@@ -425,21 +425,21 @@
     }
     .result-cell {
       padding: 16px 0;
-      border-top: 0.5px solid rgba(237, 232, 222, 0.1);
+      border-top: 0.5px solid rgba(240, 230, 225, 0.16);
       display: flex;
       flex-direction: column;
       gap: 5px;
     }
     .result-cell:nth-child(odd) {
       padding-right: 20px;
-      border-right: 0.5px solid rgba(237, 232, 222, 0.1);
+      border-right: 0.5px solid rgba(240, 230, 225, 0.16);
     }
     .result-cell:nth-child(even) {
       padding-left: 20px;
     }
     .result-cell:nth-child(3),
     .result-cell:nth-child(4) {
-      border-bottom: 0.5px solid rgba(237, 232, 222, 0.1);
+      border-bottom: 0.5px solid rgba(240, 230, 225, 0.16);
     }
     .result-label {
       font-size: 9px;
@@ -451,7 +451,7 @@
     .result-text {
       font-size: 13px;
       font-weight: 300;
-      color: rgba(237, 232, 222, 0.5);
+      color: rgba(240, 230, 225, 0.80);
       line-height: 1.65;
     }
 
@@ -481,10 +481,10 @@
       grid-template-columns: 90px 1fr;
       align-items: center;
       padding: 13px 0;
-      border-top: 0.5px solid rgba(30, 27, 21, 0.12);
+      border-top: 0.5px solid rgba(36, 25, 23, 0.15);
     }
     .contact-row:last-child {
-      border-bottom: 0.5px solid rgba(30, 27, 21, 0.12);
+      border-bottom: 0.5px solid rgba(36, 25, 23, 0.15);
     }
     .contact-label {
       font-size: 9px;
@@ -496,7 +496,7 @@
     .contact-value {
       font-size: 14px;
       font-weight: 300;
-      color: rgba(30, 27, 21, 0.65);
+      color: rgba(36, 25, 23, 0.82);
     }
   </style>
 </head>
