@@ -6,29 +6,31 @@
   <title>Magazine Style Portfolio — mimim design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* Magazine Palette: Muted & Emotional
-      --bg-light : #F4F1EE  (웜 그레이 베이지)
-      --bg-dark  : #2D2B29  (차분한 차콜 브라운)
-      --point    : #B59F8B  (뮤트 샌드)
-      --text     : #3A3633  (딥 토프)
+    /* Palette
+      --bg-light : #FBF7F4  라이트 카드 배경
+      --bg-dark  : #685D54  다크 카드 배경
+      --point    : #A39382  포인트·레이블
+      --text     : #232323  라이트 슬라이드 텍스트
+      page bg    : #E5DED2
     */
     :root {
-      --bg-light: #F4F1EE;
-      --bg-dark:  #2D2B29;
-      --point:    #B59F8B;
-      --text:     #3A3633;
-      --text-dim: rgba(58, 54, 51, 0.6);
+      --bg-light: #FBF7F4;
+      --bg-dark:  #685D54;
+      --point:    #A39382;
+      --text:     #232323;
+      --text-dim: rgba(35, 35, 35, 0.62);
       --serif:    'Playfair Display', serif;
+      --serif-ko: 'Noto Serif KR', serif;
       --sans:     'Pretendard Variable', 'Pretendard', sans-serif;
     }
 
     body {
-      background: #E5E2DF;
+      background: #E5DED2;
       font-family: var(--sans);
       display: flex;
       flex-direction: column;
@@ -52,7 +54,7 @@
     }
     .dark {
       background: var(--bg-dark);
-      color: #F4F1EE;
+      color: #FBF7F4;
     }
 
     /* ── UI 원자 ── */
@@ -65,7 +67,7 @@
       padding-bottom: 12px;
       margin-bottom: 30px;
     }
-    .dark .meta-bar { border-bottom-color: rgba(244, 241, 238, 0.1); }
+    .dark .meta-bar { border-bottom-color: rgba(251, 247, 244, 0.14); }
 
     /* ① label */
     .label {
@@ -80,26 +82,28 @@
     /* ② display-title — 표지 전용 */
     .display-title {
       font-family: var(--serif);
-      font-size: 88px;
-      line-height: 0.85;
+      font-size: 84px;
+      font-weight: 700;
+      line-height: 0.88;
       letter-spacing: -0.03em;
-      color: #F4F1EE;
+      color: #FBF7F4;
     }
     .display-title em {
       font-style: italic;
-      font-weight: 400;
+      font-weight: 700;
       color: var(--point);
     }
 
-    /* ③ h2 — 섹션 헤드라인 */
+    /* ③ h2 — 섹션 헤드라인 (장식체 볼드) */
     h2 {
-      font-size: 34px;
-      font-weight: 300;
-      line-height: 1.35;
-      letter-spacing: -0.02em;
+      font-family: var(--serif-ko);
+      font-size: 33px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
       margin-bottom: 24px;
     }
-    .dark h2 { color: #F4F1EE; }
+    .dark h2 { color: #FBF7F4; }
 
     /* ④ body-text */
     .body-text {
@@ -108,25 +112,25 @@
       font-weight: 300;
       color: var(--text-dim);
     }
-    .dark .body-text { color: rgba(244, 241, 238, 0.7); }
+    .dark .body-text { color: rgba(251, 247, 244, 0.80); }
 
     /* ⑤ sub-text */
     .sub-text {
       font-size: 13px;
       font-weight: 300;
       line-height: 1.8;
-      color: rgba(58, 54, 51, 0.5);
+      color: rgba(35, 35, 35, 0.52);
     }
-    .dark .sub-text { color: rgba(244, 241, 238, 0.55); }
+    .dark .sub-text { color: rgba(251, 247, 244, 0.62); }
 
     /* ⑥ caption */
     .caption {
       font-size: 11px;
       font-weight: 300;
       line-height: 2;
-      color: rgba(58, 54, 51, 0.4);
+      color: rgba(35, 35, 35, 0.40);
     }
-    .dark .caption { color: rgba(244, 241, 238, 0.4); }
+    .dark .caption { color: rgba(251, 247, 244, 0.45); }
 
 
     /*══════════════════════════════════════════
@@ -183,13 +187,13 @@
     .prob-list { display: flex; flex-direction: column; }
     .prob-item {
       padding: 14px 0;
-      border-top: 1px solid rgba(244, 241, 238, 0.1);
+      border-top: 1px solid rgba(251, 247, 244, 0.14);
       display: grid;
       grid-template-columns: 20px 1fr;
       gap: 14px;
       align-items: baseline;
     }
-    .prob-item:last-child { border-bottom: 1px solid rgba(244, 241, 238, 0.1); }
+    .prob-item:last-child { border-bottom: 1px solid rgba(251, 247, 244, 0.14); }
     .prob-num {
       font-size: 11px;
       font-weight: 300;
@@ -198,7 +202,7 @@
     .prob-text {
       font-size: 15px;
       font-weight: 300;
-      color: rgba(244, 241, 238, 0.82);
+      color: rgba(251, 247, 244, 0.86);
       line-height: 1.6;
     }
 
@@ -245,7 +249,7 @@
     .plan-insight {
       font-size: 14px;
       font-weight: 300;
-      color: rgba(58, 54, 51, 0.5);
+      color: rgba(35, 35, 35, 0.52);
       line-height: 1.7;
     }
 
@@ -262,9 +266,9 @@
       gap: 14px;
       align-items: baseline;
       padding: 12px 0;
-      border-top: 1px solid rgba(244, 241, 238, 0.1);
+      border-top: 1px solid rgba(251, 247, 244, 0.14);
     }
-    .step-row:last-child { border-bottom: 1px solid rgba(244, 241, 238, 0.1); }
+    .step-row:last-child { border-bottom: 1px solid rgba(251, 247, 244, 0.14); }
     .step-num {
       font-size: 11px;
       font-weight: 300;
@@ -273,12 +277,12 @@
     .step-name {
       font-size: 14px;
       font-weight: 300;
-      color: rgba(244, 241, 238, 0.85);
+      color: rgba(251, 247, 244, 0.88);
     }
     .step-note {
       font-size: 12px;
       font-weight: 300;
-      color: rgba(244, 241, 238, 0.45);
+      color: rgba(251, 247, 244, 0.50);
     }
 
 
@@ -312,7 +316,7 @@
     .copy-note {
       font-size: 12px;
       font-weight: 300;
-      color: rgba(58, 54, 51, 0.5);
+      color: rgba(35, 35, 35, 0.52);
       line-height: 1.8;
     }
 
@@ -327,7 +331,7 @@
       font-weight: 200;
       line-height: 0.9;
       letter-spacing: -0.04em;
-      color: #F4F1EE;
+      color: #FBF7F4;
       margin-bottom: 8px;
     }
 
@@ -337,18 +341,18 @@
     }
     .result-cell {
       padding: 16px 0;
-      border-top: 1px solid rgba(244, 241, 238, 0.1);
+      border-top: 1px solid rgba(251, 247, 244, 0.14);
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
     .result-cell:nth-child(odd) {
       padding-right: 20px;
-      border-right: 1px solid rgba(244, 241, 238, 0.1);
+      border-right: 1px solid rgba(251, 247, 244, 0.14);
     }
     .result-cell:nth-child(even) { padding-left: 20px; }
     .result-cell:nth-child(3),
-    .result-cell:nth-child(4) { border-bottom: 1px solid rgba(244, 241, 238, 0.1); }
+    .result-cell:nth-child(4) { border-bottom: 1px solid rgba(251, 247, 244, 0.14); }
     .result-label {
       font-size: 10px;
       font-weight: 500;
@@ -359,7 +363,7 @@
     .result-text {
       font-size: 13px;
       font-weight: 300;
-      color: rgba(244, 241, 238, 0.78);
+      color: rgba(251, 247, 244, 0.82);
       line-height: 1.65;
     }
 
