@@ -68,6 +68,48 @@
     }
 
     /* ══════════════════════════════
+       배경 테마 유틸리티
+       01·06: dark(ink)   → 강렬함
+       03·08: warm(accent)→ 따뜻함
+       나머지: cream(bg)  → 중립
+    ══════════════════════════════ */
+
+    /* dark 슬라이드 공통 */
+    .dark-slide {
+      background: var(--ink);
+    }
+    .dark-slide .label     { color: rgba(244,240,232,0.4); }
+    .dark-slide h1,
+    .dark-slide h2         { color: var(--bg); }
+    .dark-slide .sub,
+    .dark-slide .body,
+    .dark-slide .note,
+    .dark-slide .conclusion { color: rgba(244,240,232,0.55); opacity: 1; }
+    .dark-slide .handle    { color: var(--accent); }
+
+    /* warm 슬라이드 공통 */
+    .warm-slide {
+      background: var(--accent);
+    }
+    .warm-slide .label     { color: rgba(244,240,232,0.45); }
+    .warm-slide h2         { color: var(--bg); }
+    .warm-slide .body,
+    .warm-slide .item-text,
+    .warm-slide .conclusion,
+    .warm-slide .sub,
+    .warm-slide .row-value { color: rgba(244,240,232,0.75); opacity: 1; }
+    .warm-slide .dash      { color: rgba(244,240,232,0.5); }
+    .warm-slide .item      { border-top-color: rgba(244,240,232,0.15); }
+    .warm-slide .item:last-child { border-bottom-color: rgba(244,240,232,0.15); }
+    .warm-slide .tag-row   { border-top-color: rgba(244,240,232,0.15); }
+    .warm-slide .tag-row:last-child { border-bottom-color: rgba(244,240,232,0.15); }
+    .warm-slide .row       { border-top-color: rgba(244,240,232,0.15); }
+    .warm-slide .row:last-child { border-bottom-color: rgba(244,240,232,0.15); }
+    .warm-slide .row-label { color: rgba(244,240,232,0.45); }
+    .warm-slide .hashtags  { color: rgba(244,240,232,0.35); opacity: 1; }
+    .warm-slide .dot       { background: rgba(244,240,232,0.45); }
+
+    /* ══════════════════════════════
        01 — 표지
     ══════════════════════════════ */
     .s01 h1 {
@@ -76,7 +118,7 @@
       font-weight: 400;
       line-height: 0.95;
       letter-spacing: -0.02em;
-      color: var(--ink);
+      color: var(--bg);
     }
     .s01 h1 em {
       font-style: italic;
@@ -85,8 +127,7 @@
     .s01 .sub {                        /* ③ body */
       font-size: 15px;
       font-weight: 300;
-      color: var(--ink);
-      opacity: 0.55;
+      color: rgba(244,240,232,0.55);
       line-height: 1.8;
     }
 
@@ -234,13 +275,13 @@
       font-size: 9px;
       letter-spacing: 0.38em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: rgba(244,240,232,0.4);
       font-weight: 400;
     }
     .s06 .before-text {                 /* ③ body — 취소선 */
       font-size: 15px;
       font-weight: 300;
-      opacity: 0.35;
+      color: rgba(244,240,232,0.35);
       text-decoration: line-through;
       text-decoration-color: var(--accent);
     }
@@ -249,30 +290,25 @@
       font-size: 20px;
       font-weight: 400;
       line-height: 1.5;
+      color: var(--bg);
     }
     .s06 .note {                        /* ④ sub */
       font-size: 13px;
       font-weight: 300;
-      opacity: 0.55;
+      color: rgba(244,240,232,0.5);
       line-height: 1.85;
     }
 
     /* ══════════════════════════════
-       07 — Result (dark)
+       07 — Result (cream, 밝게 전환)
     ══════════════════════════════ */
-    .s07 { background: var(--ink); }
-    .s07 .label { color: var(--accent); }
-    .s07 h2 {
-      font-size: 46px;
-      color: var(--bg);
-    }
     .s07 .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
     }
     .s07 .cell {
       padding: 20px;
-      border: 1px solid rgba(244,240,232,0.07);
+      border: 1px solid rgba(28,25,22,0.1);
       display: flex;
       flex-direction: column;
       gap: 7px;
@@ -287,13 +323,15 @@
     .s07 .cell-text {                   /* ③ body */
       font-size: 15px;
       font-weight: 300;
-      color: rgba(244,240,232,0.6);
+      color: var(--ink);
+      opacity: 0.6;
       line-height: 1.65;
     }
     .s07 .points {                      /* ⑤ caption */
       font-size: 11px;
       font-weight: 300;
-      color: rgba(244,240,232,0.25);
+      color: var(--ink);
+      opacity: 0.3;
       letter-spacing: 0.06em;
       line-height: 2;
     }
@@ -339,8 +377,8 @@
 </head>
 <body>
 
-  <!-- ═══════ 01 ═══════ -->
-  <div class="card s01">
+  <!-- ═══════ 01 dark ═══════ -->
+  <div class="card s01 dark-slide">
     <div class="top">
       <span class="label">Portfolio Work</span>
       <span class="label">@mimimdesign</span>
@@ -378,8 +416,8 @@
     </div>
   </div>
 
-  <!-- ═══════ 03 ═══════ -->
-  <div class="card s03">
+  <!-- ═══════ 03 warm ═══════ -->
+  <div class="card s03 warm-slide">
     <div class="top">
       <span class="label">Problem</span>
     </div>
@@ -460,8 +498,8 @@
     </div>
   </div>
 
-  <!-- ═══════ 06 ═══════ -->
-  <div class="card s06">
+  <!-- ═══════ 06 dark ═══════ -->
+  <div class="card s06 dark-slide">
     <div class="top">
       <span class="label">Copywriting</span>
     </div>
@@ -506,8 +544,8 @@
     <p class="points">과즙이 먼저 차오르는 밀도 &nbsp;·&nbsp; 나무에서 완성된 향 &nbsp;·&nbsp; 균형 잡힌 단맛</p>
   </div>
 
-  <!-- ═══════ 08 ═══════ -->
-  <div class="card s08">
+  <!-- ═══════ 08 warm ═══════ -->
+  <div class="card s08 warm-slide">
     <div class="top">
       <span class="label">Contact</span>
     </div>
