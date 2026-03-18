@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>포트폴리오 카드뉴스 - 레드향 상세페이지</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-outer: #C4986A;
+      --bg-card: #F7F0E6;
+      --bg-card-dark: #EDE0CC;
+      --bg-accent: #E8D5B5;
+      --color-dark: #2C1F0E;
+      --color-mid: #6B4F30;
+      --color-light: #A07848;
+      --color-muted: #9E8A72;
+      --color-line: #D4C4A8;
+      --serif: 'Cormorant Garamond', 'Noto Serif KR', Georgia, serif;
+      --sans: 'Noto Sans KR', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      font-family: var(--sans);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      padding: 48px 24px;
+      min-height: 100vh;
+    }
+
+    .page-title {
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      color: rgba(247,240,230,0.6);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    /* ── CARD BASE ── */
+    .card {
+      width: 600px;
+      aspect-ratio: 1 / 1;
+      background-color: var(--bg-card);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── SLIDE NUMBER BADGE ── */
+    .slide-num {
+      font-family: var(--serif);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--color-muted);
+      font-weight: 400;
+    }
+
+    /* ══════════════════════════════════════════
+       SLIDE 01 — PORTFOLIO WORK
+    ══════════════════════════════════════════ */
+    .s01 {
+      background-color: var(--bg-card-dark);
+    }
+
+    .s01 .inner {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .s01 .cell {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+    }
+
+    /* top-left: dark photo placeholder */
+    .s01 .cell-tl {
+      background: linear-gradient(135deg, #7B6248 0%, #4A3728 100%);
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    /* top-right: main heading */
+    .s01 .cell-tr {
+      background-color: var(--bg-card);
+      grid-column: 2;
+      grid-row: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 28px 28px 24px;
+    }
+
+    /* bottom-left: sub text */
+    .s01 .cell-bl {
+      background-color: var(--bg-card);
+      grid-column: 1;
+      grid-row: 2;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 24px 28px 28px;
+    }
+
+    /* bottom-right: warm photo placeholder */
+    .s01 .cell-br {
+      background: linear-gradient(135deg, #D4A96A 0%, #A07040 100%);
+      grid-column: 2;
+      grid-row: 2;
+      align-items: flex-start;
+      padding: 20px;
+    }
+
+    .s01 .label-tag {
+      font-family: var(--serif);
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      color: rgba(247,240,230,0.6);
+      text-transform: uppercase;
+    }
+
+    .s01 .hero-title {
+      font-family: var(--serif);
+      font-size: 52px;
+      line-height: 1;
+      font-weight: 300;
+      color: var(--color-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .s01 .hero-title span {
+      display: block;
+    }
+
+    .s01 .sub-ko {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--color-mid);
+      letter-spacing: 0.04em;
+    }
+
+    .s01 .handle {
+      font-family: var(--serif);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--color-muted);
+    }
+
+    .s01 .num-tag {
+      font-family: var(--serif);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: rgba(247,240,230,0.55);
+    }
+
+    .s01 .arch-bg {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 140px;
+      background: rgba(247,240,230,0.12);
+      border-radius: 60px 60px 0 0;
+    }
+
+    /* ══════════════════════════════════════════
+       SLIDE 02 — ABOUT THIS WORK
+    ══════════════════════════════════════════ */
+    .s02 {
+      background-color: var(--bg-card);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .s02 .left {
+      padding: 40px 32px 40px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--color-line);
+    }
+
+    .s02 .right {
+      padding: 40px 40px 40px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+    }
+
+    .s02 .section-label {
+      font-family: var(--serif);
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      color: var(--color-muted);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .s02 .big-heading {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--color-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .s02 .big-heading em {
+      font-style: italic;
+      color: var(--color-light);
+    }
+
+    .s02 .body-text {
+      font-size: 11.5px;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--color-mid);
+      letter-spacing: 0.03em;
+    }
+
+    .s02 .tag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .s02 .tag-item {
+      font-size: 10.5px;
+      font-weight: 400;
+      color: var(--color-dark);
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .s02 .tag-item::before {
+      content: '';
+      display: block;
+      width: 18px;
+      height: 1px;
+      background: var(--color-light);
+      flex-shrink: 0;
+    }
+
+    .s02 .photo-frame {
+      width: 160px;
+      height: 190px;
+      background: linear-gradient(160deg, #C9A882 0%, #9B7248 100%);
+      border-radius: 80px 80px 0 0;
+      margin: 0 auto 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .s02 .photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(44,31,14,0.3) 100%);
+    }
+
+    .s02 .slide-num-right {
+      font-family: var(--serif);
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      color: var(--color-muted);
+      text-align: right;
+    }
+
+    /* ══════════════════════════════════════════
+       SLIDE 03 — PROBLEM
+    ══════════════════════════════════════════ */
+    .s03 {
+      background-color: var(--bg-card);
+      padding: 48px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s03 .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .s03 .section-label {
+      font-family: var(--serif);
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      color: var(--color-muted);
+      text-transform: uppercase;
+    }
+
+    .s03 .mid-block {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .s03 .heading {
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--color-dark);
+    }
+
+    .s03 .heading em {
+      font-style: italic;
+      color: var(--color-light);
+    }
+
+    .s03 .problem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .s03 .prob-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    .s03 .prob-item:first-child {
+      border-top: 1px solid var(--color-line);
+    }
+
+    .s03 .arrow {
+      font-family: var(--serif);
+      font-size: 14px;
+      color: var(--color-light);
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .s03 .prob-text {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--color-mid);
+      line-height: 1.6;
+      letter-spacing: 0.03em;
+    }
+
+    .s03 .conclusion {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--color-dark);
+      line-height: 1.75;
+      letter-spacing: 0.04em;
+      padding-left: 2px;
+    }
+
+    /* ══════════════════════════════════════════
+       SLIDE 04 — PLANNING
+    ══════════════════════════════════════════ */
+    .s04 {
+      background-color: var(--bg-card-dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .s04 .left {
+      background-color: var(--bg-card);
+      padding: 44px 36px 44px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s04 .right {
+      padding: 44px 44px 44px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s04 .section-label {
+      font-family: var(--serif);
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      color: var(--color-muted);
+      text-transform: uppercase;
+    }
+
+    .s04 .heading {
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--color-dark);
+    }
+
+    .s04 .heading em {
+      font-style: italic;
+      display: block;
+      color: var(--color-light);
+    }
+
+    .s04 .body-small {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--color-mid);
+      line-height: 1.8;
+      letter-spacing: 0.04em;
+    }
+
+    .s04 .plan-box {
+      border: 1px solid var(--color-line);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .s04 .plan-tag {
+      font-family: var(--serif);
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--color-light);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .s04 .plan-title {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-dark);
+      letter-spacing: 0.05em;
+    }
+
+    .s04 .plan-desc {
+      font-size: 10.5px;
+      font-weight: 300;
+      color: var(--color-mid);
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+    }
+
+    .s04 .insight {
+      font-family: var(--serif);
+      font-size: 14px;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--color-dark);
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+      padding-top: 16px;
+      border-top: 1px solid var(--color-line);
+    }
+
+    /* ══════════════════════════════════════════
+       SLIDE 05 — STRUCTURE
+    ══════════════════════════════════════════ */
+    .s05 {
+      background-color: var(--bg-card);
+      padding: 48px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s05 .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .s05 .section-label {
+      font-family: var(--serif);
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      color: var(--color-muted);
+      text-transform: uppercase;
+    }
+
+    .s05 .heading {
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--color-dark);
+    }
+
+    .s05 .heading em {
+      font-style: italic;
+      color: var(--color-light);
+    }
+
+    .s05 .step-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .s05 .step-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--color-line);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .s05 .step-item:nth-child(odd) {
+      padding-right: 28px;
+      border-right: 1px solid var(--color-line);
+    }
+
+    .s05 .step-item:nth-child(even) {
+      padding-left: 28px;
+    }
+
+    .s05 .step-num {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--color-light);
+      line-height: 1;
+      flex-shrink: 0;
+      min-width: 24px;
+    }
+
+    .s05 .step-text {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--color-dark);
+      line-height: 1.65;
+      letter-spacing: 0.03em;
+    }
+
+    .s05 .step-sub {
+      font-size: 10px;
+      font-weight: 300;
+      color: var(--color-muted);
+      margin-top: 3px;
+    }
+
+    /* ══════════════════════════════════════════
+       SLIDE 06 — COPYWRITING
+    ══════════════════════════════════════════ */
+    .s06 {
+      background-color: var(--bg-card-dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .s06 .left {
+      padding: 44px 36px 44px 44px;
+      background-color: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s06 .right {
+      padding: 44px 44px 44px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .s06 .section-label {
+      font-family: var(--serif);
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      color: var(--color-muted);
+      text-transform: uppercase;
+    }
+
+    .s06 .heading {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--color-dark);
+    }
+
+    .s06 .heading em {
+      font-style: italic;
+      display: block;
+      color: var(--color-light);
+    }
+
+    .s06 .copy-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .s06 .copy-label {
+      font-family: var(--serif);
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--color-muted);
+      text-transform: uppercase;
+    }
+
+    .s06 .copy-before {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--color-muted);
+      letter-spacing: 0.03em;
+      text-decoration: line-through;
+      text-decoration-color: var(--color-light);
+    }
+
+    .s06 .copy-after {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--color-dark);
+      line-height: 1.5;
+      letter-spacing: 0.02em;
+    }
+
+    .s06 .divider {
+      width: 32px;
+      height: 1px;
+      background: var(--color-line);
+    }
+
+    .s06 .body-text {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--color-mid);
+      line-height: 1.85;
+      letter-spacing: 0.04em;
+    }
+
+    /* ══════════════════════════════════════════
+       SLIDE 07 — MOCKUP (RESULT)
+    ══════════════════════════════════════════ */
+    .s07 {
+      background: linear-gradient(145deg, #7B5A38 0%, #4A3220 60%, #2C1F0E 100%);
+      padding: 48px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s07 .section-label {
+      font-family: var(--serif);
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      color: rgba(247,240,230,0.45);
+      text-transform: uppercase;
+    }
+
+    .s07 .heading {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 300;
+      line-height: 1.15;
+      color: rgba(247,240,230,0.95);
+      letter-spacing: -0.01em;
+    }
+
+    .s07 .heading em {
+      font-style: italic;
+      color: #D4A96A;
+    }
+
+    .s07 .mockup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .s07 .mockup-item {
+      background: rgba(247,240,230,0.06);
+      border: 1px solid rgba(247,240,230,0.12);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .s07 .mockup-label {
+      font-family: var(--serif);
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      color: #D4A96A;
+      text-transform: uppercase;
+    }
+
+    .s07 .mockup-text {
+      font-size: 11px;
+      font-weight: 300;
+      color: rgba(247,240,230,0.75);
+      line-height: 1.55;
+      letter-spacing: 0.02em;
+    }
+
+    .s07 .bottom-note {
+      font-family: var(--serif);
+      font-size: 11px;
+      font-style: italic;
+      color: rgba(247,240,230,0.35);
+      letter-spacing: 0.08em;
+    }
+
+    /* ══════════════════════════════════════════
+       SLIDE 08 — CONTACT
+    ══════════════════════════════════════════ */
+    .s08 {
+      background-color: var(--bg-card);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .s08 .left {
+      background-color: var(--bg-card-dark);
+      padding: 44px 36px 44px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .s08 .right {
+      padding: 44px 44px 44px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s08 .section-label {
+      font-family: var(--serif);
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      color: var(--color-muted);
+      text-transform: uppercase;
+    }
+
+    .s08 .heading {
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--color-dark);
+    }
+
+    .s08 .heading em {
+      font-style: italic;
+      display: block;
+      color: var(--color-light);
+    }
+
+    .s08 .sub-text {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--color-mid);
+      line-height: 1.8;
+      letter-spacing: 0.04em;
+    }
+
+    .s08 .deco-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1px solid var(--color-line);
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+    }
+
+    .s08 .deco-circle-inner {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 1px solid var(--color-line);
+      position: absolute;
+      bottom: -10px;
+      right: -10px;
+    }
+
+    .s08 .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .s08 .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    .s08 .contact-label {
+      font-family: var(--serif);
+      font-size: 9.5px;
+      letter-spacing: 0.3em;
+      color: var(--color-muted);
+      text-transform: uppercase;
+    }
+
+    .s08 .contact-value {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--color-dark);
+      letter-spacing: 0.05em;
+    }
+
+    .s08 .hashtags {
+      font-size: 9.5px;
+      font-weight: 300;
+      color: var(--color-muted);
+      line-height: 1.8;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── NAV DOTS ── */
+    .nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(247,240,230,0.3);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .nav-dot.active {
+      background: rgba(247,240,230,0.85);
+      width: 18px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <p class="page-title">Portfolio Card News · @mimimdesign</p>
+
+  <!-- ════════════ SLIDE 01 ════════════ -->
+  <div class="card s01">
+    <div class="inner">
+      <!-- top-left: photo -->
+      <div class="cell cell-tl">
+        <div class="arch-bg"></div>
+        <span class="label-tag">Portfolio</span>
+      </div>
+      <!-- top-right: heading -->
+      <div class="cell cell-tr">
+        <span class="slide-num">01 / 08</span>
+        <div>
+          <p class="s01 hero-title" style="font-size:44px; color:var(--color-dark);">
+            <span>PORTFOLIO</span>
+            <span style="font-style:italic; color:var(--color-light);">WORK</span>
+          </p>
+        </div>
+      </div>
+      <!-- bottom-left: sub copy -->
+      <div class="cell cell-bl">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <p class="s01 sub-ko">과일을 파는 게 아니라<br>맛있다는 걸 설득하는 일</p>
+          <p class="s01 sub-ko" style="color:var(--color-dark); font-weight:400;">레드향 상세페이지<br>기획부터 완성까지</p>
+        </div>
+        <span class="s01 handle">@mimimdesign</span>
+      </div>
+      <!-- bottom-right: photo -->
+      <div class="cell cell-br">
+        <span class="s01 num-tag">2024</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ SLIDE 02 ════════════ -->
+  <div class="card s02">
+    <div class="left">
+      <div>
+        <p class="s02 section-label">About This Work</p>
+        <h2 class="s02 big-heading">가상 브랜드<br><em>서귀보감</em>으로<br>진행한<br>개인 작업</h2>
+      </div>
+      <p class="s02 body-text">기획부터 카피, 이미지, 디자인까지<br>전 과정을 직접 만들었습니다</p>
+    </div>
+    <div class="right">
+      <div class="s02 photo-frame"></div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="s02 tag-list">
+          <div class="s02 tag-item">기획</div>
+          <div class="s02 tag-item">카피라이팅</div>
+          <div class="s02 tag-item">이미지 제작</div>
+          <div class="s02 tag-item">상세페이지 디자인</div>
+        </div>
+        <p class="s02 slide-num-right">02 / 08</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ SLIDE 03 ════════════ -->
+  <div class="card s03">
+    <div class="s03 top-row">
+      <p class="s03 section-label">Problem</p>
+      <p class="slide-num" style="color:var(--color-muted);font-family:var(--serif);font-size:10px;letter-spacing:0.2em;">03 / 08</p>
+    </div>
+    <div class="s03 mid-block">
+      <h2 class="s03 heading">레드향을 사본 사람들이<br><em>공통으로 겪는 것</em></h2>
+      <div class="s03 problem-list">
+        <div class="s03 prob-item">
+          <span class="s03 arrow">→</span>
+          <p class="s03 prob-text">겉은 예쁜데 맛은 밍밍하거나</p>
+        </div>
+        <div class="s03 prob-item">
+          <span class="s03 arrow">→</span>
+          <p class="s03 prob-text">달기만 하고 향이 없거나</p>
+        </div>
+        <div class="s03 prob-item">
+          <span class="s03 arrow">→</span>
+          <p class="s03 prob-text">결국 "복불복"이라는 체념</p>
+        </div>
+      </div>
+    </div>
+    <p class="s03 conclusion">클릭은 들어오는데 구매로 안 이어지는 건<br>이 불신을 해결하지 못했기 때문입니다</p>
+  </div>
+
+  <!-- ════════════ SLIDE 04 ════════════ -->
+  <div class="card s04">
+    <div class="left">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <p class="s04 section-label">Planning</p>
+        <h2 class="s04 heading">차이는 딱 하나,<br><em>포장입니다</em></h2>
+      </div>
+      <p class="s04 body-small">두 타깃 모두 원하는 건 같았어요<br>"실망하고 싶지 않다"</p>
+    </div>
+    <div class="right">
+      <p class="slide-num" style="font-family:var(--serif);font-size:10px;letter-spacing:0.2em;color:var(--color-muted);text-align:right;">04 / 08</p>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="s04 plan-box">
+          <p class="s04 plan-tag">GIFT</p>
+          <p class="s04 plan-title">선물용 로얄과</p>
+          <p class="s04 plan-desc">고급 포장, 폼 나는 이미지</p>
+        </div>
+        <div class="s04 plan-box">
+          <p class="s04 plan-tag">HOME</p>
+          <p class="s04 plan-title">가정용 실속귤</p>
+          <p class="s04 plan-desc">박스 포장, 맛·당도 동일</p>
+        </div>
+      </div>
+      <p class="s04 insight">"실망하고 싶지 않다"<br>— 두 타깃의 공통된 마음</p>
+    </div>
+  </div>
+
+  <!-- ════════════ SLIDE 05 ════════════ -->
+  <div class="card s05">
+    <div class="s05 top-row">
+      <p class="s05 section-label">Structure</p>
+      <p class="slide-num" style="font-family:var(--serif);font-size:10px;letter-spacing:0.2em;color:var(--color-muted);">05 / 08</p>
+    </div>
+    <h2 class="s05 heading">스크롤 순서가<br><em>설득의 순서</em>입니다</h2>
+    <div class="s05 step-list">
+      <div class="s05 step-item">
+        <span class="s05 step-num">1</span>
+        <div>
+          <p class="s05 step-text">인트로</p>
+          <p class="s05 step-sub">스크롤을 멈추게</p>
+        </div>
+      </div>
+      <div class="s05 step-item">
+        <span class="s05 step-num">2</span>
+        <div>
+          <p class="s05 step-text">수치·원칙</p>
+          <p class="s05 step-sub">신뢰 근거 먼저</p>
+        </div>
+      </div>
+      <div class="s05 step-item">
+        <span class="s05 step-num">3</span>
+        <div>
+          <p class="s05 step-text">특장점</p>
+          <p class="s05 step-sub">신뢰 뒤에야 귀에 들어옴</p>
+        </div>
+      </div>
+      <div class="s05 step-item">
+        <span class="s05 step-num">4</span>
+        <div>
+          <p class="s05 step-text">리뷰</p>
+          <p class="s05 step-sub">구매자 한 마디가 제일 강함</p>
+        </div>
+      </div>
+      <div class="s05 step-item">
+        <span class="s05 step-num">5</span>
+        <div>
+          <p class="s05 step-text">차별화</p>
+          <p class="s05 step-sub">"왜 여기서?"에 답하기</p>
+        </div>
+      </div>
+      <div class="s05 step-item">
+        <span class="s05 step-num">6</span>
+        <div>
+          <p class="s05 step-text">상품 구성</p>
+          <p class="s05 step-sub">살 마음 생긴 다음에</p>
+        </div>
+      </div>
+      <div class="s05 step-item" style="border-bottom:none;">
+        <span class="s05 step-num">7</span>
+        <div>
+          <p class="s05 step-text">브랜드 스토리</p>
+          <p class="s05 step-sub">마지막까지 읽은 사람을 위해</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ SLIDE 06 ════════════ -->
+  <div class="card s06">
+    <div class="left">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <p class="s06 section-label">Copywriting</p>
+        <h2 class="s06 heading">태도로<br>시작하는<br><em>한 줄</em></h2>
+      </div>
+      <p class="slide-num" style="font-family:var(--serif);font-size:10px;letter-spacing:0.2em;color:var(--color-muted);">06 / 08</p>
+    </div>
+    <div class="right">
+      <div class="s06 copy-block">
+        <p class="s06 copy-label">Before</p>
+        <p class="s06 copy-before">"제주 레드향입니다"</p>
+      </div>
+      <div class="s06 divider"></div>
+      <div class="s06 copy-block">
+        <p class="s06 copy-label">After</p>
+        <p class="s06 copy-after">"제철 과일은,<br>맛으로 말해야 합니다"</p>
+      </div>
+      <div class="s06 divider"></div>
+      <p class="s06 body-text">설명이 아니라 태도로 시작하는 것입니다<br>이 한 줄이 섹션 전체를 관통합니다</p>
+    </div>
+  </div>
+
+  <!-- ════════════ SLIDE 07 ════════════ -->
+  <div class="card s07">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <p class="s07 section-label">Result · Mockup</p>
+      <p style="font-family:var(--serif);font-size:10px;letter-spacing:0.2em;color:rgba(247,240,230,0.35);">07 / 08</p>
+    </div>
+    <h2 class="s07 heading">상세페이지<br><em>완성본</em></h2>
+    <div class="s07 mockup-grid">
+      <div class="s07 mockup-item">
+        <p class="s07 mockup-label">헤더</p>
+        <p class="s07 mockup-text">맛으로 기억되는 서귀보감 레드향<br>(단맛 · 향 · 과즙)</p>
+      </div>
+      <div class="s07 mockup-item">
+        <p class="s07 mockup-label">문제 제기</p>
+        <p class="s07 mockup-text">레드향, 제대로 고른 적 있으셨나요?</p>
+      </div>
+      <div class="s07 mockup-item">
+        <p class="s07 mockup-label">해결책</p>
+        <p class="s07 mockup-text">산지에서 바로, 기준을 통과한 것만 보내드립니다</p>
+      </div>
+      <div class="s07 mockup-item">
+        <p class="s07 mockup-label">신뢰</p>
+        <p class="s07 mockup-text">100% 무료 교환<br>가정용 실속귤 / 선물용 로얄과</p>
+      </div>
+    </div>
+    <p class="s07 bottom-note">포인트 1 · 과즙이 먼저 차오르는 밀도 &nbsp;|&nbsp; 포인트 2 · 나무에서 완성된 향 &nbsp;|&nbsp; 포인트 3 · 균형 잡힌 단맛</p>
+  </div>
+
+  <!-- ════════════ SLIDE 08 ════════════ -->
+  <div class="card s08">
+    <div class="left">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <p class="s08 section-label">Contact</p>
+        <h2 class="s08 heading">설명이 아니라<br><em>설득입니다</em></h2>
+      </div>
+      <p class="s08 sub-text">순서 하나, 문장 하나가<br>그 차이를 만듭니다<br><br>농산물·식품류 상세페이지<br>기획부터 디자인까지 함께합니다</p>
+      <div class="s08 deco-circle"></div>
+      <div class="s08 deco-circle-inner"></div>
+    </div>
+    <div class="right">
+      <p class="slide-num" style="font-family:var(--serif);font-size:10px;letter-spacing:0.2em;color:var(--color-muted);text-align:right;">08 / 08</p>
+      <div class="s08 contact-list">
+        <div class="s08 contact-item">
+          <p class="s08 contact-label">Instagram</p>
+          <p class="s08 contact-value">@mimimdesign</p>
+        </div>
+        <div class="s08 contact-item">
+          <p class="s08 contact-label">Blog</p>
+          <p class="s08 contact-value">기록하는 디자이너 김미밈</p>
+        </div>
+      </div>
+      <p class="s08 hashtags">
+        #레드향 #레드향상세페이지<br>
+        #스마트스토어상세페이지<br>
+        #과일상세페이지 #농산물상세페이지<br>
+        #상세페이지디자인 #1인셀러
+      </p>
+    </div>
+  </div>
+
+  <div class="nav">
+    <div class="nav-dot active"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+  </div>
+
+</body>
+</html>
