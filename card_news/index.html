@@ -163,6 +163,7 @@
       grid-template-columns: 1fr 1fr;
       margin-top: auto;
       border-top: 1px solid rgba(0, 0, 0, 0.08);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
     .grid-item {
       padding: 15px 0;
@@ -176,6 +177,10 @@
     }
     .grid-item:nth-child(even) {
       padding-left: 16px;
+    }
+    .grid-item:nth-child(3),
+    .grid-item:nth-child(4) {
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
     }
 
 
@@ -210,7 +215,7 @@
     /*══════════════════════════════════════════
       04  Planning  (light)
     ══════════════════════════════════════════*/
-    .s04 { justify-content: space-between; }
+    .s04 { justify-content: flex-start; }
 
     .plan-grid {
       display: grid;
@@ -219,6 +224,7 @@
     .plan-cell {
       padding: 20px 0;
       border-top: 1px solid rgba(0, 0, 0, 0.08);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -251,6 +257,7 @@
       font-weight: 300;
       color: rgba(35, 35, 35, 0.52);
       line-height: 1.7;
+      margin-top: auto;
     }
 
 
@@ -324,7 +331,7 @@
     /*══════════════════════════════════════════
       07  Result  (dark)
     ══════════════════════════════════════════*/
-    .s07 { justify-content: space-between; }
+    .s07 { justify-content: flex-start; }
 
     .s07-display {
       font-size: 72px;
@@ -332,7 +339,7 @@
       line-height: 0.9;
       letter-spacing: -0.04em;
       color: #FBF7F4;
-      margin-bottom: 8px;
+      margin-bottom: 28px;
     }
 
     .result-grid {
@@ -353,6 +360,7 @@
     .result-cell:nth-child(even) { padding-left: 20px; }
     .result-cell:nth-child(3),
     .result-cell:nth-child(4) { border-bottom: 1px solid rgba(251, 247, 244, 0.14); }
+    .s07 .caption { margin-top: auto; }
     .result-label {
       font-size: 10px;
       font-weight: 500;
@@ -373,7 +381,7 @@
     ══════════════════════════════════════════*/
     .s08 { justify-content: space-between; }
 
-    .contact-info { margin-top: auto; }
+    .contact-info { margin-top: auto; margin-bottom: 16px; }
     .contact-row {
       display: flex;
       justify-content: space-between;
@@ -426,15 +434,15 @@
     <h2>레드향을 사본 사람들이<br>공통으로 겪는 것</h2>
     <div class="prob-list">
       <div class="prob-item">
-        <span class="prob-num">i</span>
+        <span class="prob-num">01</span>
         <p class="prob-text">겉은 예쁜데 맛은 밍밍하거나</p>
       </div>
       <div class="prob-item">
-        <span class="prob-num">ii</span>
+        <span class="prob-num">02</span>
         <p class="prob-text">달기만 하고 향이 없거나</p>
       </div>
       <div class="prob-item">
-        <span class="prob-num">iii</span>
+        <span class="prob-num">03</span>
         <p class="prob-text">결국 "복불복"이라는 체념</p>
       </div>
     </div>
@@ -472,37 +480,37 @@
     <h2>스크롤 순서가<br>설득의 순서입니다</h2>
     <div class="step-grid">
       <div class="step-row">
-        <span class="step-num">i</span>
+        <span class="step-num">01</span>
         <span class="step-name">인트로</span>
         <span class="step-note">스크롤을 멈추게</span>
       </div>
       <div class="step-row">
-        <span class="step-num">ii</span>
+        <span class="step-num">02</span>
         <span class="step-name">수치·원칙</span>
         <span class="step-note">신뢰 근거 먼저</span>
       </div>
       <div class="step-row">
-        <span class="step-num">iii</span>
+        <span class="step-num">03</span>
         <span class="step-name">특장점</span>
         <span class="step-note">신뢰 뒤에야 귀에 들어옴</span>
       </div>
       <div class="step-row">
-        <span class="step-num">iv</span>
+        <span class="step-num">04</span>
         <span class="step-name">리뷰</span>
         <span class="step-note">구매자 한 마디가 제일 강함</span>
       </div>
       <div class="step-row">
-        <span class="step-num">v</span>
+        <span class="step-num">05</span>
         <span class="step-name">차별화</span>
         <span class="step-note">"왜 여기서?"에 답하기</span>
       </div>
       <div class="step-row">
-        <span class="step-num">vi</span>
+        <span class="step-num">06</span>
         <span class="step-name">상품 구성</span>
         <span class="step-note">살 마음 생긴 다음에</span>
       </div>
       <div class="step-row">
-        <span class="step-num">vii</span>
+        <span class="step-num">07</span>
         <span class="step-name">브랜드 스토리</span>
         <span class="step-note">마지막까지 읽은 사람을 위해</span>
       </div>
