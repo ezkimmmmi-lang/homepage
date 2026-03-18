@@ -3,245 +3,202 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>포트폴리오 카드뉴스 — 레드향 상세페이지</title>
+  <title>Magazine Style Portfolio — mimim design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /*
-      뉴트럴 로즈 브라운 4톤
-      --parchment : #F0E6E1  라이트 배경 (따뜻한 로즈 크림)
-      --charcoal  : #241917  다크 배경 (깊은 로즈 브라운)
-      --sand      : #C2A49C  레이블·구분선 (더스티 로즈)
-      --stone     : #A07870  보조 텍스트 (뮤트 로즈 브라운)
+    /* Magazine Palette: Muted & Emotional
+      --bg-light : #F4F1EE  (웜 그레이 베이지)
+      --bg-dark  : #2D2B29  (차분한 차콜 브라운)
+      --point    : #B59F8B  (뮤트 샌드)
+      --text     : #3A3633  (딥 토프)
     */
     :root {
-      --parchment: #F0E6E1;
-      --charcoal:  #241917;
-      --sand:      #C2A49C;
-      --stone:     #A07870;
-
-      --serif-en:   'Playfair Display', Georgia, serif;
-      --pretendard: 'Pretendard Variable', 'Pretendard', -apple-system, sans-serif;
+      --bg-light: #F4F1EE;
+      --bg-dark:  #2D2B29;
+      --point:    #B59F8B;
+      --text:     #3A3633;
+      --text-dim: rgba(58, 54, 51, 0.6);
+      --serif:    'Playfair Display', serif;
+      --sans:     'Pretendard Variable', 'Pretendard', sans-serif;
     }
 
     body {
-      background: #1C1210;
-      font-family: var(--pretendard);
+      background: #E5E2DF;
+      font-family: var(--sans);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      padding: 48px 24px;
+      gap: 12px;
+      padding: 60px 20px;
+      color: var(--text);
     }
 
     /* ── 카드 베이스 ── */
     .card {
       width: 600px;
       aspect-ratio: 1 / 1;
-      background: var(--parchment);
+      background: var(--bg-light);
+      padding: 50px;
       display: flex;
       flex-direction: column;
-      padding: 62px 66px;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
     }
-    .dark { background: var(--charcoal); }
-
-    /* ── 타입 원자 ── */
-
-    /* ① label — 9px, ALL CAPS, tracking */
-    .label {
-      font-family: var(--pretendard);
-      font-size: 9px;
-      font-weight: 400;
-      letter-spacing: 0.44em;
-      text-transform: uppercase;
-      color: var(--sand);
+    .dark {
+      background: var(--bg-dark);
+      color: #F4F1EE;
     }
 
-    /* ② h1 — 표지 전용 */
-    h1 {
-      font-family: var(--serif-en);
-      font-size: 84px;
-      font-weight: 400;
-      line-height: 0.92;
-      letter-spacing: -0.02em;
-      color: var(--parchment);
-    }
-    h1 em {
-      font-style: italic;
-      color: var(--sand);
-    }
+    /* ── UI 원자 ── */
 
-    /* ② h2 — 섹션 헤드라인 (Pretendard) */
-    h2 {
-      font-family: var(--pretendard);
-      font-size: 40px;
-      font-weight: 300;
-      line-height: 1.3;
-      color: var(--charcoal);
-      letter-spacing: -0.03em;
-    }
-    .dark h2 { color: var(--parchment); }
-
-    /* ③ body */
-    .body-text {
-      font-family: var(--pretendard);
-      font-size: 14px;
-      font-weight: 300;
-      line-height: 2;
-      color: rgba(36, 25, 23, 0.78);
-    }
-    .dark .body-text { color: rgba(240, 230, 225, 0.80); }
-
-    /* ④ sub */
-    .sub-text {
-      font-family: var(--pretendard);
-      font-size: 12.5px;
-      font-weight: 300;
-      line-height: 1.9;
-      color: rgba(36, 25, 23, 0.62);
-    }
-    .dark .sub-text { color: rgba(240, 230, 225, 0.68); }
-
-    /* ⑤ caption */
-    .caption {
-      font-family: var(--pretendard);
-      font-size: 10.5px;
-      font-weight: 300;
-      line-height: 2;
-      color: rgba(36, 25, 23, 0.50);
-    }
-    .dark .caption { color: rgba(240, 230, 225, 0.55); }
-
-    /* ── 헤어라인 룰 ── */
-    hr {
-      border: none;
-      border-top: 0.5px solid rgba(36, 25, 23, 0.15);
-    }
-    .dark hr { border-top-color: rgba(240, 230, 225, 0.16); }
-
-    /* ── 유틸 ── */
-    .top-bar {
+    /* meta-bar : 슬라이드 상단 레이블 바 */
+    .meta-bar {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      padding-bottom: 12px;
+      margin-bottom: 30px;
     }
-    .spacer { flex: 1; }
+    .dark .meta-bar { border-bottom-color: rgba(244, 241, 238, 0.1); }
+
+    /* ① label */
+    .label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--point);
+    }
+    .dark .label { color: var(--point); }
+
+    /* ② display-title — 표지 전용 */
+    .display-title {
+      font-family: var(--serif);
+      font-size: 88px;
+      line-height: 0.85;
+      letter-spacing: -0.03em;
+      color: #F4F1EE;
+    }
+    .display-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--point);
+    }
+
+    /* ③ h2 — 섹션 헤드라인 */
+    h2 {
+      font-size: 34px;
+      font-weight: 300;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .dark h2 { color: #F4F1EE; }
+
+    /* ④ body-text */
+    .body-text {
+      font-size: 15px;
+      line-height: 1.8;
+      font-weight: 300;
+      color: var(--text-dim);
+    }
+    .dark .body-text { color: rgba(244, 241, 238, 0.7); }
+
+    /* ⑤ sub-text */
+    .sub-text {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(58, 54, 51, 0.5);
+    }
+    .dark .sub-text { color: rgba(244, 241, 238, 0.55); }
+
+    /* ⑥ caption */
+    .caption {
+      font-size: 11px;
+      font-weight: 300;
+      line-height: 2;
+      color: rgba(58, 54, 51, 0.4);
+    }
+    .dark .caption { color: rgba(244, 241, 238, 0.4); }
 
 
     /*══════════════════════════════════════════
       01  표지  (dark)
     ══════════════════════════════════════════*/
-    .s01 {
-      justify-content: space-between;
-    }
+    .s01 { justify-content: space-between; }
 
-    .s01 h1 {
-      font-size: 84px;
-      line-height: 0.9;
+    .s01-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: flex-end;
+      text-align: right;
     }
-
     .s01-sub {
-      font-family: var(--serif-en);
+      font-family: var(--serif);
       font-style: italic;
-      font-size: 17px;
-      font-weight: 400;
-      color: var(--stone);
-      line-height: 1.6;
+      font-size: 20px;
+      color: var(--point);
+      line-height: 1.55;
     }
 
 
     /*══════════════════════════════════════════
       02  About  (light)
     ══════════════════════════════════════════*/
-    .s02 {
-      justify-content: space-between;
-    }
+    .s02 { justify-content: flex-start; }
 
-    .s02-hero {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .s02 h2 {
-      font-size: 38px;
-    }
-
-    .skills-row {
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0;
+      margin-top: auto;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
     }
-    .skill-item {
-      padding: 14px 0;
-      border-top: 0.5px solid rgba(36, 25, 23, 0.15);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
+    .grid-item {
+      padding: 15px 0;
+      font-size: 13px;
       font-weight: 300;
-      color: rgba(36, 25, 23, 0.82);
+      color: var(--text-dim);
     }
-    .skill-item:nth-child(odd) {
-      padding-right: 20px;
-      border-right: 0.5px solid rgba(36, 25, 23, 0.15);
+    .grid-item:nth-child(odd) {
+      padding-right: 16px;
+      border-right: 1px solid rgba(0, 0, 0, 0.08);
     }
-    .skill-item:nth-child(even) {
-      padding-left: 20px;
-    }
-    .skill-item:nth-child(3),
-    .skill-item:nth-child(4) {
-      border-bottom: 0.5px solid rgba(36, 25, 23, 0.15);
+    .grid-item:nth-child(even) {
+      padding-left: 16px;
     }
 
 
     /*══════════════════════════════════════════
       03  Problem  (dark)
     ══════════════════════════════════════════*/
-    .s03 {
-      justify-content: space-between;
-    }
+    .s03 { justify-content: space-between; }
 
-    .s03 h2 {
-      font-family: var(--pretendard);
-      font-weight: 300;
-      font-size: 44px;
-      line-height: 1.25;
-      letter-spacing: -0.03em;
-      color: var(--parchment);
-    }
-
-    .prob-list {
-      display: flex;
-      flex-direction: column;
-    }
+    .prob-list { display: flex; flex-direction: column; }
     .prob-item {
-      padding: 13px 0;
-      border-top: 0.5px solid rgba(240, 230, 225, 0.16);
+      padding: 14px 0;
+      border-top: 1px solid rgba(244, 241, 238, 0.1);
       display: grid;
-      grid-template-columns: 16px 1fr;
+      grid-template-columns: 20px 1fr;
       gap: 14px;
       align-items: baseline;
     }
-    .prob-item:last-child {
-      border-bottom: 0.5px solid rgba(240, 230, 225, 0.16);
-    }
+    .prob-item:last-child { border-bottom: 1px solid rgba(244, 241, 238, 0.1); }
     .prob-num {
-      font-family: var(--pretendard);
       font-size: 11px;
       font-weight: 300;
-      color: var(--stone);
+      color: var(--point);
     }
     .prob-text {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 300;
-      color: rgba(240, 230, 225, 0.84);
+      color: rgba(244, 241, 238, 0.82);
       line-height: 1.6;
     }
 
@@ -249,55 +206,46 @@
     /*══════════════════════════════════════════
       04  Planning  (light)
     ══════════════════════════════════════════*/
-    .s04 {
-      justify-content: space-between;
-    }
-
-    .s04 h2 {
-      font-size: 44px;
-    }
+    .s04 { justify-content: space-between; }
 
     .plan-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0;
     }
     .plan-cell {
       padding: 20px 0;
-      border-top: 0.5px solid rgba(36, 25, 23, 0.15);
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
     .plan-cell:last-child {
       padding-left: 24px;
-      border-left: 0.5px solid rgba(36, 25, 23, 0.15);
+      border-left: 1px solid rgba(0, 0, 0, 0.08);
     }
     .plan-tag {
-      font-size: 9px;
-      font-weight: 400;
-      letter-spacing: 0.44em;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--sand);
+      color: var(--point);
     }
     .plan-title {
-      font-family: var(--pretendard);
       font-size: 18px;
       font-weight: 300;
-      color: var(--charcoal);
+      color: var(--text);
+      line-height: 1.4;
     }
     .plan-desc {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 300;
-      color: rgba(36, 25, 23, 0.62);
+      color: var(--text-dim);
       line-height: 1.65;
     }
-
     .plan-insight {
-      font-family: var(--pretendard);
       font-size: 14px;
       font-weight: 300;
-      color: var(--stone);
+      color: rgba(58, 54, 51, 0.5);
       line-height: 1.7;
     }
 
@@ -305,153 +253,113 @@
     /*══════════════════════════════════════════
       05  Structure  (dark)
     ══════════════════════════════════════════*/
-    .s05 {
-      justify-content: space-between;
-    }
+    .s05 { justify-content: space-between; }
 
-    .s05 h2 {
-      font-family: var(--pretendard);
-      font-weight: 300;
-      font-size: 42px;
-      line-height: 1.25;
-      letter-spacing: -0.03em;
-      color: var(--parchment);
-    }
-
-    .step-grid {
-      display: flex;
-      flex-direction: column;
-    }
+    .step-grid { display: flex; flex-direction: column; }
     .step-row {
       display: grid;
-      grid-template-columns: 20px 1fr auto;
+      grid-template-columns: 22px 1fr auto;
       gap: 14px;
       align-items: baseline;
-      padding: 11px 0;
-      border-top: 0.5px solid rgba(240, 230, 225, 0.16);
+      padding: 12px 0;
+      border-top: 1px solid rgba(244, 241, 238, 0.1);
     }
-    .step-row:last-child {
-      border-bottom: 0.5px solid rgba(240, 230, 225, 0.16);
-    }
+    .step-row:last-child { border-bottom: 1px solid rgba(244, 241, 238, 0.1); }
     .step-num {
-      font-family: var(--pretendard);
       font-size: 11px;
       font-weight: 300;
-      color: var(--stone);
+      color: var(--point);
     }
     .step-name {
       font-size: 14px;
       font-weight: 300;
-      color: rgba(240, 230, 225, 0.88);
+      color: rgba(244, 241, 238, 0.85);
     }
     .step-note {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 300;
-      color: rgba(240, 230, 225, 0.55);
+      color: rgba(244, 241, 238, 0.45);
     }
 
 
     /*══════════════════════════════════════════
       06  Copywriting  (light)
     ══════════════════════════════════════════*/
-    .s06 {
-      justify-content: space-between;
-    }
+    .s06 { justify-content: space-between; }
 
-    .copy-before-block {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding-bottom: 24px;
+    .quote-box {
+      margin: auto 0;
+      padding-left: 30px;
+      border-left: 2px solid var(--point);
     }
-    .copy-badge {
-      font-size: 9px;
-      font-weight: 400;
-      letter-spacing: 0.44em;
-      text-transform: uppercase;
-      color: var(--sand);
-    }
-    .copy-before-text {
-      font-size: 16px;
+    .before-tag {
+      font-size: 11px;
       font-weight: 300;
-      color: rgba(36, 25, 23, 0.50);
       text-decoration: line-through;
-      text-decoration-color: var(--sand);
+      text-decoration-color: var(--point);
+      opacity: 0.5;
+      margin-bottom: 10px;
+      display: block;
+      letter-spacing: 0.02em;
     }
-
-    .copy-after-block {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding-top: 24px;
-    }
-    .copy-after-text {
-      font-family: var(--pretendard);
-      font-size: 34px;
+    .after-text {
+      font-size: 42px;
       font-weight: 300;
-      line-height: 1.35;
-      letter-spacing: -0.03em;
-      color: var(--charcoal);
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+      color: var(--text);
     }
-
     .copy-note {
       font-size: 12px;
       font-weight: 300;
-      color: rgba(36, 25, 23, 0.60);
-      line-height: 1.7;
+      color: rgba(58, 54, 51, 0.5);
+      line-height: 1.8;
     }
 
 
     /*══════════════════════════════════════════
       07  Result  (dark)
     ══════════════════════════════════════════*/
-    .s07 {
-      justify-content: space-between;
-    }
+    .s07 { justify-content: space-between; }
 
     .s07-display {
-      font-family: var(--pretendard);
       font-size: 72px;
       font-weight: 200;
-      line-height: 0.92;
+      line-height: 0.9;
       letter-spacing: -0.04em;
-      color: var(--parchment);
+      color: #F4F1EE;
+      margin-bottom: 8px;
     }
 
     .result-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0;
     }
     .result-cell {
       padding: 16px 0;
-      border-top: 0.5px solid rgba(240, 230, 225, 0.16);
+      border-top: 1px solid rgba(244, 241, 238, 0.1);
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
     .result-cell:nth-child(odd) {
       padding-right: 20px;
-      border-right: 0.5px solid rgba(240, 230, 225, 0.16);
+      border-right: 1px solid rgba(244, 241, 238, 0.1);
     }
-    .result-cell:nth-child(even) {
-      padding-left: 20px;
-    }
+    .result-cell:nth-child(even) { padding-left: 20px; }
     .result-cell:nth-child(3),
-    .result-cell:nth-child(4) {
-      border-bottom: 0.5px solid rgba(240, 230, 225, 0.16);
-    }
+    .result-cell:nth-child(4) { border-bottom: 1px solid rgba(244, 241, 238, 0.1); }
     .result-label {
-      font-size: 9px;
-      font-weight: 400;
-      letter-spacing: 0.38em;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--stone);
+      color: var(--point);
     }
     .result-text {
       font-size: 13px;
       font-weight: 300;
-      color: rgba(240, 230, 225, 0.80);
+      color: rgba(244, 241, 238, 0.78);
       line-height: 1.65;
     }
 
@@ -459,84 +367,59 @@
     /*══════════════════════════════════════════
       08  Contact  (light)
     ══════════════════════════════════════════*/
-    .s08 {
-      justify-content: space-between;
-    }
+    .s08 { justify-content: space-between; }
 
-    .s08 h2 {
-      font-family: var(--pretendard);
-      font-weight: 300;
-      font-size: 50px;
-      line-height: 1.2;
-      letter-spacing: -0.04em;
-      color: var(--charcoal);
-    }
-
-    .contact-list {
-      display: flex;
-      flex-direction: column;
-    }
+    .contact-info { margin-top: auto; }
     .contact-row {
-      display: grid;
-      grid-template-columns: 90px 1fr;
-      align-items: center;
-      padding: 13px 0;
-      border-top: 0.5px solid rgba(36, 25, 23, 0.15);
-    }
-    .contact-row:last-child {
-      border-bottom: 0.5px solid rgba(36, 25, 23, 0.15);
-    }
-    .contact-label {
-      font-size: 9px;
-      font-weight: 400;
-      letter-spacing: 0.44em;
-      text-transform: uppercase;
-      color: var(--sand);
-    }
-    .contact-value {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
       font-size: 14px;
       font-weight: 300;
-      color: rgba(36, 25, 23, 0.82);
     }
+    .contact-row:last-child { border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+    .contact-key { color: var(--point); font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; }
+    .contact-val { color: var(--text); }
   </style>
 </head>
 <body>
 
   <!-- ══════ 01 · 표지 (dark) ══════ -->
   <div class="card s01 dark">
-    <div class="top-bar">
+    <div class="meta-bar">
       <span class="label">Portfolio Work</span>
       <span class="label">@mimimdesign</span>
     </div>
-    <h1>DE&shy;TAIL<br><em>PAGE</em><br>DE&shy;SIGN</h1>
-    <p class="s01-sub">과일을 파는 게 아니라<br>맛있다는 걸 설득하는 일</p>
+    <p class="display-title">DE&shy;TAIL<br><em>PAGE</em><br>DE&shy;SIGN</p>
+    <div class="s01-footer">
+      <p class="s01-sub">과일을 파는 게 아니라<br>맛있다는 걸 설득하는 일</p>
+    </div>
   </div>
 
   <!-- ══════ 02 · About (light) ══════ -->
   <div class="card s02">
-    <div class="top-bar">
+    <div class="meta-bar">
       <span class="label">About This Work</span>
       <span class="label">01</span>
     </div>
-    <div class="s02-hero">
-      <h2>가상 브랜드 서귀보감으로<br>진행한 개인 작업입니다</h2>
-      <p class="body-text">기획부터 카피, 이미지, 디자인까지<br>전 과정을 직접 만들었습니다</p>
-    </div>
-    <div class="skills-row">
-      <div class="skill-item">기획</div>
-      <div class="skill-item">카피라이팅</div>
-      <div class="skill-item">이미지 제작</div>
-      <div class="skill-item">상세페이지 디자인</div>
+    <h2>가상 브랜드 서귀보감으로<br>진행한 개인 작업입니다</h2>
+    <p class="body-text">기획부터 카피, 이미지, 디자인까지<br>전 과정을 직접 만들었습니다</p>
+    <div class="grid-2">
+      <div class="grid-item">기획</div>
+      <div class="grid-item">카피라이팅</div>
+      <div class="grid-item">이미지 제작</div>
+      <div class="grid-item">상세페이지 디자인</div>
     </div>
   </div>
 
   <!-- ══════ 03 · Problem (dark) ══════ -->
   <div class="card s03 dark">
-    <div class="top-bar">
+    <div class="meta-bar">
       <span class="label">Problem</span>
       <span class="label">02</span>
     </div>
-    <h2>레드향을 사본<br>사람들이 공통으로<br>겪는 것</h2>
+    <h2>레드향을 사본 사람들이<br>공통으로 겪는 것</h2>
     <div class="prob-list">
       <div class="prob-item">
         <span class="prob-num">i</span>
@@ -556,7 +439,7 @@
 
   <!-- ══════ 04 · Planning (light) ══════ -->
   <div class="card s04">
-    <div class="top-bar">
+    <div class="meta-bar">
       <span class="label">Planning</span>
       <span class="label">03</span>
     </div>
@@ -578,7 +461,7 @@
 
   <!-- ══════ 05 · Structure (dark) ══════ -->
   <div class="card s05 dark">
-    <div class="top-bar">
+    <div class="meta-bar">
       <span class="label">Structure</span>
       <span class="label">04</span>
     </div>
@@ -624,25 +507,20 @@
 
   <!-- ══════ 06 · Copywriting (light) ══════ -->
   <div class="card s06">
-    <div class="top-bar">
+    <div class="meta-bar">
       <span class="label">Copywriting</span>
       <span class="label">05</span>
     </div>
-    <div class="copy-before-block">
-      <span class="copy-badge">Before</span>
-      <p class="copy-before-text">"제주 레드향입니다"</p>
-    </div>
-    <hr />
-    <div class="copy-after-block">
-      <span class="copy-badge">After</span>
-      <p class="copy-after-text">"제철 과일은,<br>맛으로 말해야<br>합니다"</p>
+    <div class="quote-box">
+      <span class="before-tag">"제주 레드향입니다"</span>
+      <p class="after-text">"제철 과일은,<br>맛으로 말해야<br>합니다"</p>
     </div>
     <p class="copy-note">설명이 아니라 태도로 시작하는 것입니다<br>이 한 줄이 섹션 전체를 관통합니다</p>
   </div>
 
   <!-- ══════ 07 · Result (dark) ══════ -->
   <div class="card s07 dark">
-    <div class="top-bar">
+    <div class="meta-bar">
       <span class="label">Result</span>
       <span class="label">06</span>
     </div>
@@ -670,20 +548,20 @@
 
   <!-- ══════ 08 · Contact (light) ══════ -->
   <div class="card s08">
-    <div class="top-bar">
+    <div class="meta-bar">
       <span class="label">Contact</span>
       <span class="label">07</span>
     </div>
     <h2>설명이<br>아니라<br>설득입니다</h2>
     <p class="body-text">순서 하나, 문장 하나가 그 차이를 만듭니다<br>농산물·식품류 상세페이지 기획부터 디자인까지</p>
-    <div class="contact-list">
+    <div class="contact-info">
       <div class="contact-row">
-        <span class="contact-label">Instagram</span>
-        <span class="contact-value">@mimimdesign</span>
+        <span class="contact-key">Instagram</span>
+        <span class="contact-val">@mimimdesign</span>
       </div>
       <div class="contact-row">
-        <span class="contact-label">Blog</span>
-        <span class="contact-value">기록하는 디자이너 김미밈</span>
+        <span class="contact-key">Blog</span>
+        <span class="contact-val">기록하는 디자이너 김미밈</span>
       </div>
     </div>
     <p class="caption">
