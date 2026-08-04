@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mimim design</title>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QC54YEYRBC"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QC54YEYRBC');</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #2e2420;
+      --bark:      #6b5c52;
+      --taupe:     #a8978a;
+      --cream:     #e8dfd4;
+      --parchment: #f5f1ec;
+      --warm-wh:   #fdfaf8;
+      --rose:      #9B7B6F;
+      --rose-lt:   #C4A098;
+      --border:    #e8dfd4;
+    }
+
+    html, body { height: 100%; }
+    body {
+      font-family: 'DM Sans', Pretendard, sans-serif;
+      background: var(--warm-wh);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--parchment); }
+    ::-webkit-scrollbar-thumb { background: var(--taupe); border-radius: 2px; }
+
+    /* ══════════════════════════════════════
+       TOP HEADER
+    ══════════════════════════════════════ */
+    .top-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(253,250,248,.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px;
+    }
+    .header-brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: inherit;
+    }
+    .header-brand-name {
+      font-size: 14px; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--ink);
+    }
+    .top-nav { display: flex; align-items: center; gap: 28px; }
+    .top-nav a {
+      font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--bark); text-decoration: none; transition: color .2s;
+    }
+    .top-nav a:hover { color: var(--ink); }
+
+    /* ══════════════════════════════════════
+       MAIN LAYOUT
+    ══════════════════════════════════════ */
+    .layout { display: flex; min-height: calc(100vh - 56px); }
+
+    /* ══════════════════════════════════════
+       LEFT SIDEBAR
+    ══════════════════════════════════════ */
+    .sidebar {
+      width: 156px; flex-shrink: 0;
+      border-right: 1px solid var(--border);
+      position: sticky; top: 56px;
+      height: calc(100vh - 56px);
+      overflow-y: auto;
+      padding: 40px 0 40px 24px;
+      display: flex; flex-direction: column;
+    }
+    .sidebar-item {
+      font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--taupe); padding: 9px 0;
+      cursor: pointer; border: none; background: none;
+      text-align: left;
+      font-family: 'DM Sans', Pretendard, sans-serif;
+      transition: color .15s;
+      white-space: nowrap;
+    }
+    .sidebar-item:hover { color: var(--ink); }
+    .sidebar-item.active { color: var(--ink); font-weight: 600; }
+    .sidebar-item.active::before {
+      content: '— ';
+      color: var(--rose);
+    }
+
+    /* ══════════════════════════════════════
+       CONTENT AREA
+    ══════════════════════════════════════ */
+    .content { flex: 1; min-width: 0; }
+
+    /* ══════════════════════════════════════
+       HERO
+    ══════════════════════════════════════ */
+    .hero {
+      height: calc(100vh - 56px);
+      min-height: 480px;
+      position: relative; overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: #1a1512;
+    }
+    .hero-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: .72;
+      transition: opacity 1.2s ease;
+    }
+    .hero-gradient {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 20%,
+        rgba(26,21,18,.3) 55%,
+        rgba(26,21,18,.82) 100%
+      );
+    }
+    .hero-content {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 0 48px 48px;
+      display: flex; align-items: flex-end; justify-content: space-between;
+    }
+    .hero-text {}
+    .hero-label {
+      font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--rose-lt); margin-bottom: 14px; display: block;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4.5vw, 58px);
+      font-weight: 600; line-height: 1.18;
+      color: #fff; margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: 13px; font-weight: 300;
+      color: rgba(255,255,255,.6); letter-spacing: .04em;
+      line-height: 1.7;
+    }
+    .hero-scroll {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-size: 9px; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+    }
+    .hero-scroll-line {
+      width: 1px; height: 36px; background: rgba(255,255,255,.2);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 0; }
+      50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      51%  { transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+
+    /* ══════════════════════════════════════
+       WORKS SECTION
+    ══════════════════════════════════════ */
+    .works-section { padding: 52px 40px 0; }
+    .works-heading {
+      font-size: 26px; font-weight: 700;
+      letter-spacing: -.01em; margin-bottom: 5px;
+    }
+    .works-desc {
+      font-size: 12px; color: var(--taupe);
+      letter-spacing: .04em; margin-bottom: 32px;
+    }
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      margin: 0 -40px;
+    }
+
+    /* ══════════════════════════════════════
+       WORK CARD
+    ══════════════════════════════════════ */
+    .work-card {
+      cursor: pointer; overflow: hidden;
+      background: var(--parchment);
+      aspect-ratio: 1 / 1; position: relative;
+    }
+    .work-card img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform .5s ease;
+    }
+    .work-card:hover img { transform: scale(1.05); }
+    .work-card .overlay {
+      position: absolute; inset: 0;
+      background: rgba(46,36,32,.55);
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 16px;
+      opacity: 0; transition: opacity .3s ease;
+    }
+    .work-card:hover .overlay { opacity: 1; }
+    .overlay-sub {
+      font-size: 9px; letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(168,151,138,.8); margin-bottom: 3px;
+    }
+    .overlay-label { font-size: 13px; font-weight: 500; color: #f5f1ec; }
+    .yt-badge {
+      position: absolute; top: 8px; right: 8px;
+      width: 22px; height: 22px;
+      background: rgba(253,250,248,.88); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* fade in */
+    .fade-in { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    footer {
+      margin: 0 -40px;
+      border-top: 1px solid var(--border);
+      padding: 20px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 1px;
+    }
+    .footer-txt { font-size: 11px; letter-spacing: .08em; color: rgba(107,92,82,.3); }
+
+    /* ══════════════════════════════════════
+       LIGHTBOX
+    ══════════════════════════════════════ */
+    #lightbox {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(26,21,18,.92);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      align-items: center; justify-content: center;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox-inner {
+      position: relative;
+      width: 90vw; max-width: 800px;
+      background: #1a1410; border-radius: 4px; overflow: hidden;
+    }
+    #lightbox-close {
+      position: absolute; top: 12px; right: 12px; z-index: 10;
+      background: rgba(255,255,255,.1); border: none; cursor: pointer;
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #e8dfd4; transition: background .2s;
+    }
+    #lightbox-close:hover { background: rgba(255,255,255,.2); }
+    .lb-nav {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
+      background: rgba(255,255,255,.08); border: none; cursor: pointer;
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #e8dfd4; opacity: .6; transition: opacity .2s, background .2s;
+    }
+    .lb-nav:hover { opacity: 1; background: rgba(255,255,255,.15); }
+    #lb-prev { left: 12px; } #lb-next { right: 12px; }
+    #lightbox-info {
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: #1a1410;
+    }
+    #lb-sub { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: rgba(168,151,138,.7); margin-bottom: 3px; }
+    #lb-label { font-size: 13px; font-weight: 500; color: #e8dfd4; }
+    #lb-counter { font-size: 11px; color: rgba(107,92,82,.5); }
+
+    /* ══════════════════════════════════════
+       MOBILE
+    ══════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .hero-content { padding: 0 24px 36px; }
+      .hero-title { font-size: 30px; }
+      .works-section { padding: 36px 16px 0; }
+      .works-grid { grid-template-columns: repeat(2, 1fr); margin: 0 -16px; }
+      footer { margin: 1px -16px 0; padding: 18px 16px; }
+    }
+    @media (min-width: 769px) and (max-width: 1100px) {
+      .works-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 1400px) {
+      .works-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    /* mobile filter bar */
+    .mobile-filter {
+      display: none;
+      overflow-x: auto; white-space: nowrap;
+      gap: 8px; padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .mobile-filter::-webkit-scrollbar { display: none; }
+    @media (max-width: 768px) { .mobile-filter { display: flex; } }
+    .mf-btn {
+      flex-shrink: 0; font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--cream); background: none; color: var(--bark);
+      cursor: pointer; font-family: 'DM Sans', Pretendard, sans-serif;
+      transition: all .15s;
+    }
+    .mf-btn.active { background: var(--rose); border-color: var(--rose); color: var(--parchment); }
+  </style>
+</head>
+<body>
+
+  <!-- ───── TOP HEADER ───── -->
+  <header class="top-header">
+    <a href="index.html" class="header-brand">
+      <svg viewBox="0 0 600 600" width="34" height="34" style="border-radius:6px;flex-shrink:0;" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <rect fill="#AF9B8D" width="600" height="600"/>
+        <path fill="#E3DCC8" d="M185.024,291.256c0-0.737-0.105-1.444-0.285-2.126c-0.564-17.578-14.985-31.655-32.7-31.655c-9.895,0-18.754,4.392-24.753,11.328c-6-6.937-14.861-11.328-24.753-11.328c-6.312,0-12.199,1.793-17.195,4.885c-1.289-2.878-4.172-4.885-7.528-4.885c-4.556,0-8.247,3.691-8.247,8.247v25.246c-0.002,0.098-0.021,0.19-0.021,0.288v35.389c0,4.555,3.694,8.246,8.247,8.246c4.557,0,8.248-3.691,8.248-8.246v-25.246c0.003-0.098,0.02-0.19,0.02-0.285v-12.871c0.213-8.925,7.499-16.102,16.474-16.102c9.11,0,16.496,7.389,16.496,16.495v1.569c-0.045,0.346,0,0.694,0,1.051v35.389c0,4.555,3.691,8.246,8.246,8.246c0.006,0,0.008,0,0.011,0c0.006,0,0.008,0,0.014,0c4.555,0,8.246-3.691,8.246-8.246v-35.389c0-0.356,0.045-0.705,0-1.051v-1.569c0-9.106,7.386-16.495,16.496-16.495c9.106,0,16.492,7.389,16.492,16.495v1.569c-0.042,0.346,0,0.694,0,1.051v35.389c0,4.555,3.692,8.246,8.247,8.246s8.246-3.691,8.246-8.246V291.256z"/>
+        <path fill="#E3DCC8" d="M324.703,257.475c-9.892,0-18.754,4.392-24.75,11.328c-6-6.937-14.861-11.328-24.756-11.328c-6.311,0-12.196,1.793-17.192,4.885c-1.289-2.878-4.172-4.885-7.525-4.885c-4.558,0-8.25,3.691-8.25,8.247v25.246c-0.005,0.098-0.021,0.19-0.021,0.288v2.791c0,0.135,0.016,0.264,0.021,0.396v8.989c0,0.354-0.044,0.705,0,1.051v1.565l0.019-0.003l-0.039,1.698c0,5.849-4.737,10.586-10.589,10.586c-5.847,0-10.586-4.737-10.586-10.586v-4.312v-34.486v-3.224c0-4.556-3.691-8.247-8.247-8.247c-4.555,0-8.249,3.691-8.249,8.247v20.316c-0.174,1.486,0,3.013,0,4.573v17.056c0,15.035,11.923,27.224,26.961,27.224c15.035,0,27.224-12.188,27.224-27.224v-6.554v-10.502v-2.369c0.212-8.925,7.5-16.102,16.475-16.102c9.11,0,16.496,7.389,16.496,16.495v1.569c-0.045,0.346,0,0.694,0,1.051v35.389c0,4.555,3.691,8.246,8.246,8.246c0.006,0,0.008,0,0.011,0c0.005,0,0.008,0,0.011,0c4.558,0,8.249-3.691,8.249-8.246v-35.389c0-0.356,0.042-0.705,0-1.051v-1.569c0-9.106,7.383-16.495,16.493-16.495c9.109,0,16.495,7.389,16.495,16.495v1.569c-0.045,0.346,0,0.694,0,1.051v35.389c0,4.555,3.691,8.246,8.247,8.246c4.555,0,8.249-3.691,8.249-8.246v-35.389c0-0.737-0.105-1.444-0.288-2.126C356.839,271.552,342.421,257.475,324.703,257.475z"/>
+        <circle fill="#E3DCC8" cx="213.052" cy="237.17" r="12.172"/>
+        <circle fill="#E3DCC8" cx="385.813" cy="237.17" r="12.172"/>
+        <path fill="#E3DCC8" d="M530.168,289.13c-0.567-17.578-14.987-31.655-32.703-31.655c-9.892,0-18.754,4.392-24.753,11.328c-5.999-6.937-14.861-11.328-24.753-11.328c-6.311,0-12.199,1.793-17.195,4.885c-1.285-2.878-4.169-4.885-7.525-4.885c-4.558,0-8.249,3.691-8.249,8.247v25.246c-0.003,0.098-0.021,0.19-0.021,0.288v2.791c0,0.135,0.017,0.264,0.021,0.396v8.814c0,0.356-0.042,0.708,0,1.051v1.569l0.019-0.003l-0.04,1.697c0,5.847-4.737,10.587-10.586,10.587s-10.586-4.74-10.586-10.587v-4.314v-34.312v-3.224c0-4.556-3.694-8.247-8.249-8.247s-8.246,3.691-8.246,8.247v20.316c-0.178,1.486,0,3.013,0,4.573v17.056c0,15.035,11.919,27.224,26.957,27.224c15.035,0,27.227-12.188,27.227-27.224v-6.554v-10.502v-2.369c0.212-8.925,7.497-16.102,16.475-16.102c9.11,0,16.493,7.389,16.493,16.495v1.569c-0.042,0.346,0,0.694,0,1.051v35.389c0,4.555,3.694,8.246,8.249,8.246c0.003,0,0.006,0,0.011,0c0.006,0,0.006,0,0.011,0c4.555,0,8.249-3.691,8.249-8.246v-35.389c0-0.356,0.042-0.705,0-1.051v-1.569c0-9.106,7.383-16.495,16.493-16.495c9.109,0,16.493,7.389,16.493,16.495v1.569c-0.042,0.346,0,0.694,0,1.051v35.389c0,4.555,3.694,8.246,8.249,8.246s8.249-3.691,8.249-8.246v-35.389C530.456,290.519,530.348,289.812,530.168,289.13z"/>
+        <path fill="#E3DCC8" d="M201.193,357.37c-2.372,0-4.463,1.181-5.735,2.979c-1.266-1.798-3.346-2.979-5.718-2.979c-3.876,0-7.023,3.147-7.023,7.026v0.037v6.535v1.212c0,0.708,0.575,1.284,1.283,1.284c0.71,0,1.283-0.576,1.283-1.284v-1.193v-6.408c0-2.442,2.015-4.426,4.457-4.426c2.445,0,4.426,1.983,4.426,4.426v6.39v0.294v0.918c0,0.708,0.576,1.284,1.286,1.284s1.283-0.576,1.283-1.284v-0.758v-0.436v-6.408c0-2.442,2.015-4.426,4.458-4.426c2.442,0,4.425,1.983,4.425,4.426v6.684v0.918c0,0.708,0.576,1.284,1.286,1.284c0.708,0,1.283-0.576,1.283-1.284v-0.758v-6.989v-0.037C208.188,360.518,205.072,357.37,201.193,357.37z"/>
+        <path fill="#E3DCC8" d="M327.776,357.37c-2.371,0-4.463,1.181-5.735,2.979c-1.265-1.798-3.346-2.979-5.717-2.979c-3.879,0-7.026,3.147-7.026,7.026v0.037v6.535v1.212c0,0.708,0.575,1.284,1.286,1.284c0.71,0,1.283-0.576,1.283-1.284v-1.193v-6.408c0-2.442,2.015-4.426,4.457-4.426s4.426,1.983,4.426,4.426v6.39v0.294v0.918c0,0.708,0.573,1.284,1.286,1.284c0.707,0,1.283-0.576,1.283-1.284v-0.758v-0.436v-6.408c0-2.442,2.012-4.426,4.457-4.426c2.442,0,4.426,1.983,4.426,4.426v6.684v0.918c0,0.708,0.575,1.284,1.283,1.284s1.283-0.576,1.283-1.284v-0.758v-6.989v-0.037C334.769,360.518,331.655,357.37,327.776,357.37z"/>
+        <path fill="#E3DCC8" d="M229.238,357.37c-3.876,0-7.023,3.147-7.023,7.026v0.037v6.535v1.212c0,0.708,0.575,1.284,1.283,1.284c0.71,0,1.283-0.576,1.283-1.284v-1.193v-6.408c0-2.442,2.015-4.426,4.457-4.426c2.445,0,4.426,1.983,4.426,4.426v6.684v0.918c0,0.708,0.575,1.284,1.286,1.284c0.71,0,1.283-0.576,1.283-1.284v-0.758v-6.989v-0.037C236.233,360.518,233.12,357.37,229.238,357.37z"/>
+        <circle fill="#E3DCC8" cx="214.981" cy="353.907" r="1.765"/>
+        <path fill="#E3DCC8" d="M214.981,358.26c-0.71,0-1.283,0.573-1.283,1.283v12.638c0,0.708,0.573,1.284,1.283,1.284c0.711,0,1.286-0.576,1.286-1.284v-12.638C216.268,358.833,215.692,358.26,214.981,358.26z"/>
+        <path fill="#E3DCC8" d="M287.643,357.37c-3.879,0-7.026,3.147-7.026,7.026v0.037v6.535v1.212c0,0.708,0.575,1.284,1.286,1.284c0.707,0,1.283-0.576,1.283-1.284v-1.193v-6.408c0-2.442,2.012-4.426,4.457-4.426c2.442,0,4.426,1.983,4.426,4.426v6.684v0.918c0,0.708,0.572,1.284,1.283,1.284c0.71,0,1.283-0.576,1.283-1.284v-0.758v-6.989v-0.037C294.635,360.518,291.521,357.37,287.643,357.37z"/>
+        <path fill="#E3DCC8" d="M410.283,357.37c-3.876,0-7.023,3.147-7.023,7.026v0.037v6.535v1.212c0,0.708,0.576,1.284,1.283,1.284c0.711,0,1.283-0.576,1.283-1.284v-1.193v-6.408c0-2.442,2.015-4.426,4.457-4.426c2.445,0,4.426,1.983,4.426,4.426v6.684v0.918c0,0.708,0.576,1.284,1.286,1.284s1.283-0.576,1.283-1.284v-0.758v-6.989v-0.037C417.278,360.518,414.165,357.37,410.283,357.37z"/>
+        <circle fill="#E3DCC8" cx="273.384" cy="353.907" r="1.765"/>
+        <path fill="#E3DCC8" d="M273.384,358.26c-0.711,0-1.284,0.573-1.284,1.283v12.638c0,0.708,0.573,1.284,1.284,1.284c0.71,0,1.283-0.576,1.283-1.284v-12.638C274.667,358.833,274.094,358.26,273.384,358.26z"/>
+        <path fill="#E3DCC8" d="M375.555,351.326c-0.977,0-1.764,0.789-1.764,1.764c0,0.977,0.787,1.767,1.764,1.767c0.978,0,1.764-0.79,1.764-1.767C377.318,352.115,376.532,351.326,375.555,351.326z"/>
+        <path fill="#E3DCC8" d="M375.555,357.444c-0.707,0-1.283,0.575-1.283,1.283v13.453c0,0.708,0.576,1.284,1.283,1.284c0.708,0,1.283-0.576,1.283-1.284v-13.453C376.838,358.02,376.263,357.444,375.555,357.444z"/>
+        <path fill="#E3DCC8" d="M368.57,370.789c-0.016,0-0.023,0-0.039,0.011c-0.101,0.017-0.195,0.032-0.301,0.04c-0.175,0.031-0.344,0.039-0.523,0.039c-2.273,0-4.108-1.832-4.108-4.105v-6.478h4.499c0.708,0,1.283-0.573,1.283-1.283s-0.575-1.283-1.283-1.283h-4.499v-4.159c0-0.708-0.576-1.286-1.286-1.286s-1.286,0.578-1.286,1.286v4.159h-1.492c-0.71,0-1.285,0.573-1.285,1.283s0.575,1.283,1.285,1.283h1.492v6.478v0.253c0,0.032,0,0.056,0.006,0.09c0,0.056,0.01,0.114,0.016,0.169c0.264,3.433,3.121,6.129,6.617,6.129c0.304,0,0.604-0.016,0.89-0.056c0.008,0,0.008,0,0.016,0c0.156,0,0.302-0.026,0.431-0.081c0.026,0,0.042-0.009,0.068-0.017c0.454-0.197,0.782-0.651,0.782-1.183C369.852,371.368,369.271,370.789,368.57,370.789z"/>
+        <path fill="#E3DCC8" d="M347.116,357.232c-4.474,0-8.102,3.629-8.102,8.102c0,4.474,3.628,8.104,8.102,8.104c4.476,0,8.101-3.631,8.101-8.104C355.217,360.861,351.592,357.232,347.116,357.232z M347.116,370.89c-3.068,0-5.554-2.487-5.554-5.556c0-3.065,2.485-5.553,5.554-5.553s5.553,2.487,5.553,5.553C352.669,368.402,350.185,370.89,347.116,370.89z"/>
+        <path fill="#E3DCC8" d="M255.998,351.74c-0.713,0-1.286,0.576-1.286,1.283v6.459c-1.455-1.389-3.422-2.25-5.596-2.25c-4.473,0-8.101,3.629-8.101,8.102c0,4.474,3.628,8.104,8.101,8.104c2.174,0,4.141-0.861,5.596-2.253v0.995c0,0.708,0.573,1.284,1.286,1.284c0.707,0,1.283-0.576,1.283-1.284v-19.157C257.281,352.316,256.705,351.74,255.998,351.74z M249.116,370.89c-3.063,0-5.55-2.487-5.55-5.556c0-3.065,2.487-5.553,5.55-5.553c3.068,0,5.556,2.487,5.556,5.553C254.672,368.402,252.185,370.89,249.116,370.89z"/>
+        <path fill="#E3DCC8" d="M390.305,357.232c-4.473,0-8.101,3.629-8.101,8.102c0,4.474,3.628,8.104,8.101,8.104c4.477,0,8.102-3.631,8.102-8.104C398.406,360.861,394.781,357.232,390.305,357.232z M390.305,370.89c-3.065,0-5.55-2.487-5.55-5.556c0-3.065,2.484-5.553,5.55-5.553c3.068,0,5.557,2.487,5.557,5.553C395.861,368.402,393.373,370.89,390.305,370.89z"/>
+      </svg>
+      <span class="header-brand-name">Mimim Design</span>
+    </a>
+    <nav class="top-nav">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://smartstore.naver.com/designbybom" target="_blank" rel="noopener">Shop</a>
+    </nav>
+  </header>
+
+  <!-- ───── MAIN LAYOUT ───── -->
+  <div class="layout">
+
+    <!-- LEFT SIDEBAR (데스크톱) -->
+    <aside class="sidebar">
+      <button class="sidebar-item active" data-filter="All">Main</button>
+      <button class="sidebar-item" data-filter="상세페이지">상세페이지</button>
+      <button class="sidebar-item" data-filter="편집 디자인">편집 디자인</button>
+      <button class="sidebar-item" data-filter="블로그 디자인">블로그 디자인</button>
+      <button class="sidebar-item" data-filter="콘텐츠 디자인">콘텐츠 디자인</button>
+      <button class="sidebar-item" data-filter="로고 디자인">로고 디자인</button>
+      <button class="sidebar-item" data-filter="AI 이미지">AI 이미지</button>
+      <button class="sidebar-item" data-filter="영상편집">영상편집</button>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+      <!-- HERO -->
+      <section class="hero">
+        <img class="hero-img" src="./works/thumbnails/편집디자인-16.jpg" alt="featured work">
+        <div class="hero-gradient"></div>
+        <div class="hero-content">
+          <div class="hero-text">
+            <span class="hero-label">Portfolio · 기록하는 디자이너 김미밈</span>
+            <h1 class="hero-title">마음이 움직여야<br>팔립니다</h1>
+            <p class="hero-sub">상세페이지 · 편집 디자인 · 콘텐츠<br>기획부터 완성까지 함께합니다</p>
+          </div>
+          <div class="hero-scroll">
+            <div class="hero-scroll-line"></div>
+            scroll
+          </div>
+        </div>
+      </section>
+
+      <!-- 모바일 필터 -->
+      <div class="mobile-filter">
+        <button class="mf-btn active" data-filter="All">All</button>
+        <button class="mf-btn" data-filter="상세페이지">상세페이지</button>
+        <button class="mf-btn" data-filter="편집 디자인">편집 디자인</button>
+        <button class="mf-btn" data-filter="블로그 디자인">블로그 디자인</button>
+        <button class="mf-btn" data-filter="콘텐츠 디자인">콘텐츠 디자인</button>
+        <button class="mf-btn" data-filter="로고 디자인">로고 디자인</button>
+        <button class="mf-btn" data-filter="AI 이미지">AI 이미지</button>
+        <button class="mf-btn" data-filter="영상편집">영상편집</button>
+      </div>
+
+      <!-- WORKS SECTION -->
+      <section class="works-section" id="works">
+        <h2 class="works-heading">WORKS</h2>
+        <p class="works-desc">포트폴리오를 소개합니다</p>
+
+        <div class="works-grid" id="workGrid">
+
+          <div class="work-card fade-in" data-category="상세페이지" data-youtube="https://youtube.com/shorts/KoZR-wftK3g?si=7tI9CVBcvL9tdoUH" data-label="상세페이지" data-sub="Detail Page">
+            <img src="./works/thumbnails/상세페이지-yt-02.jpg" alt="상세페이지">
+            <div class="yt-badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="#a8978a"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="overlay"><p class="overlay-sub">Detail Page</p><p class="overlay-label">상세페이지</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="상세페이지" data-youtube="https://youtube.com/shorts/VY3x163lT_s?si=BWEO5Y135OGfhD11" data-label="상세페이지" data-sub="Detail Page">
+            <img src="./works/thumbnails/상세페이지-yt-01.jpg" alt="상세페이지">
+            <div class="yt-badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="#a8978a"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="overlay"><p class="overlay-sub">Detail Page</p><p class="overlay-label">상세페이지</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="편집 디자인" data-images='["./works/full/편집디자인-16-1.jpg","./works/full/편집디자인-16-2.jpg","./works/full/편집디자인-16-3.jpg","./works/full/편집디자인-16-4.jpg"]' data-label="편집 디자인" data-sub="Editorial Design">
+            <img src="./works/thumbnails/편집디자인-16.jpg" alt="편집 디자인">
+            <div class="overlay"><p class="overlay-sub">Editorial Design</p><p class="overlay-label">편집 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="콘텐츠 디자인" data-images='["./works/thumbnails/콘텐츠 디자인-02.jpg"]' data-label="콘텐츠 디자인" data-sub="Content Design">
+            <img src="./works/thumbnails/콘텐츠 디자인-02.jpg" alt="콘텐츠 디자인">
+            <div class="overlay"><p class="overlay-sub">Content Design</p><p class="overlay-label">콘텐츠 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="블로그 디자인" data-images='["./works/full/블로그 디자인-02.png"]' data-label="블로그 디자인" data-sub="Blog Design">
+            <img src="./works/thumbnails/블로그 디자인-02.jpg" alt="블로그 디자인">
+            <div class="overlay"><p class="overlay-sub">Blog Design</p><p class="overlay-label">블로그 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="편집 디자인" data-images='["./works/full/편집디자인-15.jpg"]' data-label="편집 디자인" data-sub="Editorial Design">
+            <img src="./works/thumbnails/편집디자인-15.jpg" alt="편집 디자인">
+            <div class="overlay"><p class="overlay-sub">Editorial Design</p><p class="overlay-label">편집 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="편집 디자인" data-images='["./works/full/편집디자인-08.jpg"]' data-label="편집 디자인" data-sub="Editorial Design">
+            <img src="./works/thumbnails/편집디자인-08.jpg" alt="편집 디자인">
+            <div class="overlay"><p class="overlay-sub">Editorial Design</p><p class="overlay-label">편집 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="편집 디자인" data-images='["./works/full/편집디자인-09.jpg"]' data-label="편집 디자인" data-sub="Editorial Design">
+            <img src="./works/thumbnails/편집디자인-09.jpg" alt="편집 디자인">
+            <div class="overlay"><p class="overlay-sub">Editorial Design</p><p class="overlay-label">편집 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="편집 디자인" data-images='["./works/full/편집디자인-10.jpg"]' data-label="편집 디자인" data-sub="Editorial Design">
+            <img src="./works/thumbnails/편집디자인-10.jpg" alt="편집 디자인">
+            <div class="overlay"><p class="overlay-sub">Editorial Design</p><p class="overlay-label">편집 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="편집 디자인" data-images='["./works/full/편집디자인-11.jpg"]' data-label="편집 디자인" data-sub="Editorial Design">
+            <img src="./works/thumbnails/편집디자인-11.jpg" alt="편집 디자인">
+            <div class="overlay"><p class="overlay-sub">Editorial Design</p><p class="overlay-label">편집 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="편집 디자인" data-images='["./works/full/편집디자인-12.jpg"]' data-label="편집 디자인" data-sub="Editorial Design">
+            <img src="./works/thumbnails/편집디자인-12.jpg" alt="편집 디자인">
+            <div class="overlay"><p class="overlay-sub">Editorial Design</p><p class="overlay-label">편집 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="편집 디자인" data-images='["./works/full/편집디자인-13.mp4"]' data-label="편집 디자인" data-sub="Editorial Design">
+            <img src="./works/thumbnails/편집디자인-13.jpg" alt="편집 디자인">
+            <div class="overlay"><p class="overlay-sub">Editorial Design</p><p class="overlay-label">편집 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="편집 디자인" data-images='["./works/full/편집디자인-07.png"]' data-label="편집 디자인" data-sub="Editorial Design">
+            <img src="./works/thumbnails/편집디자인-07.png" alt="편집 디자인">
+            <div class="overlay"><p class="overlay-sub">Editorial Design</p><p class="overlay-label">편집 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="블로그 디자인" data-images='["./works/full/블로그 디자인-01.jpg"]' data-label="블로그 디자인" data-sub="Blog Design">
+            <img src="./works/thumbnails/블로그 디자인-01.jpg" alt="블로그 디자인">
+            <div class="overlay"><p class="overlay-sub">Blog Design</p><p class="overlay-label">블로그 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="편집 디자인" data-images='["./works/full/PPT 디자인-01.jpg"]' data-label="편집 디자인" data-sub="Editorial Design">
+            <img src="./works/thumbnails/PPT 디자인-01.jpg" alt="편집 디자인">
+            <div class="overlay"><p class="overlay-sub">Editorial Design</p><p class="overlay-label">편집 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="편집 디자인" data-images='["./works/full/편집디자인-06.jpg"]' data-label="편집 디자인" data-sub="Editorial Design">
+            <img src="./works/thumbnails/편집디자인-06.jpg" alt="편집 디자인">
+            <div class="overlay"><p class="overlay-sub">Editorial Design</p><p class="overlay-label">편집 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="편집 디자인" data-images='["./works/full/편집디자인-05.jpg"]' data-label="편집 디자인" data-sub="Editorial Design">
+            <img src="./works/thumbnails/편집디자인-05.jpg" alt="편집 디자인">
+            <div class="overlay"><p class="overlay-sub">Editorial Design</p><p class="overlay-label">편집 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="콘텐츠 디자인" data-images='["./works/full/콘텐츠 디자인-01.jpg"]' data-label="콘텐츠 디자인" data-sub="Content Design">
+            <img src="./works/thumbnails/콘텐츠 디자인-01.jpg" alt="콘텐츠 디자인">
+            <div class="overlay"><p class="overlay-sub">Content Design</p><p class="overlay-label">콘텐츠 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="로고 디자인" data-images='["./works/full/로고 디자인-01-1.jpg","./works/full/로고 디자인-01-2.jpg","./works/full/로고 디자인-01-3.jpg","./works/full/로고 디자인-01-4.jpg"]' data-label="로고 디자인" data-sub="Logo Design">
+            <img src="./works/thumbnails/로고 디자인-01.jpg" alt="로고 디자인">
+            <div class="overlay"><p class="overlay-sub">Logo Design</p><p class="overlay-label">로고 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="편집 디자인" data-images='["./works/full/편집디자인-02.jpg"]' data-label="편집 디자인" data-sub="Editorial Design">
+            <img src="./works/thumbnails/편집디자인-02.jpg" alt="편집 디자인">
+            <div class="overlay"><p class="overlay-sub">Editorial Design</p><p class="overlay-label">편집 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="편집 디자인" data-images='["./works/full/편집디자인-14-1.png","./works/full/편집디자인-14-2.png"]' data-label="편집 디자인" data-sub="Editorial Design">
+            <img src="./works/thumbnails/편집디자인-14.png" alt="편집 디자인">
+            <div class="overlay"><p class="overlay-sub">Editorial Design</p><p class="overlay-label">편집 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="편집 디자인" data-images='["./works/full/편집디자인-03-1.jpg","./works/full/편집디자인-03-2.jpg","./works/full/편집디자인-03-3.jpg"]' data-label="편집 디자인" data-sub="Editorial Design">
+            <img src="./works/thumbnails/편집디자인-03.jpg" alt="편집 디자인">
+            <div class="overlay"><p class="overlay-sub">Editorial Design</p><p class="overlay-label">편집 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="편집 디자인" data-images='["./works/full/편집디자인-01-1.png","./works/full/편집디자인-01-2.png","./works/full/편집디자인-01-3.png"]' data-label="편집 디자인" data-sub="Editorial Design">
+            <img src="./works/thumbnails/편집디자인-01.jpg" alt="편집 디자인">
+            <div class="overlay"><p class="overlay-sub">Editorial Design</p><p class="overlay-label">편집 디자인</p></div>
+          </div>
+
+          <div class="work-card fade-in" data-category="편집 디자인" data-images='["./works/full/편집디자인-04.png"]' data-label="편집 디자인" data-sub="Editorial Design">
+            <img src="./works/thumbnails/편집디자인-04.png" alt="편집 디자인">
+            <div class="overlay"><p class="overlay-sub">Editorial Design</p><p class="overlay-label">편집 디자인</p></div>
+          </div>
+
+        </div><!-- /works-grid -->
+      </section>
+
+      <footer>
+        <span class="footer-txt">© 2026 mimim design</span>
+        <span class="footer-txt">@mimimdesign</span>
+      </footer>
+
+    </main>
+  </div><!-- /layout -->
+
+  <!-- ───── LIGHTBOX ───── -->
+  <div id="lightbox" role="dialog" aria-modal="true">
+    <div id="lightbox-inner">
+      <button id="lightbox-close" aria-label="닫기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <button class="lb-nav" id="lb-prev" aria-label="이전">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div id="lb-media-wrap" style="overflow-y:auto;max-height:78vh;">
+        <img id="lightbox-img" src="" alt="" style="width:100%;height:auto;display:block;">
+        <video id="lightbox-video" controls style="width:100%;height:auto;display:none;"></video>
+      </div>
+      <div id="lightbox-info">
+        <div>
+          <p id="lb-sub"></p>
+          <p id="lb-label"></p>
+        </div>
+        <p id="lb-counter"></p>
+      </div>
+      <button class="lb-nav" id="lb-next" aria-label="다음">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* ── 페이드인 */
+    const fadeObs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 50);
+          fadeObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.04 });
+    document.querySelectorAll('.fade-in').forEach(el => fadeObs.observe(el));
+
+    /* ── 필터 (사이드바 + 모바일) */
+    const allCards = document.querySelectorAll('.work-card');
+    function applyFilter(selected) {
+      allCards.forEach(c => {
+        c.style.display = (selected === 'All' || c.dataset.category === selected) ? '' : 'none';
+      });
+    }
+    function setActiveBtn(btns, clicked) {
+      btns.forEach(b => b.classList.remove('active'));
+      clicked.classList.add('active');
+    }
+
+    const sidebarBtns = document.querySelectorAll('.sidebar-item');
+    const mobileBtns  = document.querySelectorAll('.mf-btn');
+
+    sidebarBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setActiveBtn(sidebarBtns, btn);
+        applyFilter(btn.dataset.filter);
+      });
+    });
+    mobileBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setActiveBtn(mobileBtns, btn);
+        applyFilter(btn.dataset.filter);
+      });
+    });
+
+    /* ── 라이트박스 */
+    const lightbox    = document.getElementById('lightbox');
+    const lbImg       = document.getElementById('lightbox-img');
+    const lbVideo     = document.getElementById('lightbox-video');
+    const lbMediaWrap = document.getElementById('lb-media-wrap');
+    const lbLabel     = document.getElementById('lb-label');
+    const lbSub       = document.getElementById('lb-sub');
+    const lbCounter   = document.getElementById('lb-counter');
+    let currentImages = [], currentIdx = 0;
+
+    function isVideo(s) { return s.endsWith('.mp4') || s.endsWith('.webm'); }
+    function showMedia(src) {
+      lbMediaWrap.scrollTop = 0;
+      if (isVideo(src)) {
+        lbImg.style.display = 'none'; lbVideo.style.display = 'block';
+        lbVideo.src = src; lbVideo.load();
+      } else {
+        lbVideo.style.display = 'none'; lbVideo.pause();
+        lbImg.style.display = 'block'; lbImg.src = src;
+      }
+    }
+    function updateMedia() {
+      showMedia(currentImages[currentIdx]);
+      lbCounter.textContent = currentImages.length > 1 ? `${currentIdx+1} / ${currentImages.length}` : '';
+      document.getElementById('lb-prev').style.display = currentImages.length > 1 ? 'flex' : 'none';
+      document.getElementById('lb-next').style.display = currentImages.length > 1 ? 'flex' : 'none';
+    }
+    function openLightbox(card) {
+      const thumb = card.querySelector('img').src;
+      const fulls = JSON.parse(card.dataset.images);
+      currentImages = [thumb, ...fulls];
+      currentIdx = 0;
+      lbLabel.textContent = card.dataset.label;
+      lbSub.textContent   = card.dataset.sub;
+      updateMedia();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      lbVideo.pause();
+    }
+
+    allCards.forEach(card => {
+      card.addEventListener('click', () => {
+        if (card.dataset.youtube) window.open(card.dataset.youtube, '_blank', 'noopener');
+        else openLightbox(card);
+      });
+    });
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lb-prev').addEventListener('click', () => {
+      currentIdx = (currentIdx - 1 + currentImages.length) % currentImages.length;
+      updateMedia();
+    });
+    document.getElementById('lb-next').addEventListener('click', () => {
+      currentIdx = (currentIdx + 1) % currentImages.length;
+      updateMedia();
+    });
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft')  document.getElementById('lb-prev').click();
+      if (e.key === 'ArrowRight') document.getElementById('lb-next').click();
+    });
+
+    /* ── 이미지 보호 */
+    document.addEventListener('contextmenu', e => {
+      if (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO') e.preventDefault();
+    });
+    document.addEventListener('dragstart', e => {
+      if (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO') e.preventDefault();
+    });
+  </script>
+</body>
+</html>
