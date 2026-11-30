@@ -447,6 +447,9 @@
     </h2>
 
     <div class="contact-links">
+      <a href="https://pf.kakao.com/_designbybom" class="contact-link" target="_blank" rel="noopener">
+        <span class="contact-link-label">Kakao</span>디자인바이봄
+      </a>
       <a href="https://www.instagram.com/designby.bom/" class="contact-link" target="_blank" rel="noopener">
         <span class="contact-link-label">Instagram</span>@designby.bom
       </a>
@@ -458,34 +461,6 @@
       </a>
     </div>
 
-    <div class="contact-banner">
-      <!-- <img src="images/contact-banner.jpg" alt="contact banner"> -->
-      배너 이미지를 삽입해 주세요 (21:5 비율)
-    </div>
-
-    <!--
-      Formspree 연동:
-      1. formspree.io 가입 → New Form 생성
-      2. 아래 action URL의 YOUR_FORM_ID를 발급받은 ID로 교체
-    -->
-    <form class="contact-form" id="contact-form"
-          action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-      <input class="form-honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
-      <div class="input-row">
-        <input class="form-input" type="text"  name="name"  placeholder="이름 *"   required autocomplete="name">
-        <input class="form-input" type="email" name="email" placeholder="이메일 *"  required autocomplete="email">
-        <input class="form-input" type="tel"   name="phone" placeholder="연락처"            autocomplete="tel">
-      </div>
-      <textarea class="form-textarea" name="message" placeholder="문의 내용을 입력해 주세요 *" required></textarea>
-      <div class="form-footer">
-        <label class="form-privacy">
-          <input type="checkbox" required>
-          <span>개인정보(이름·이메일·연락처)를 문의 처리 목적으로 수집·이용하는 데 동의합니다. (보관: 처리 완료 후 6개월)</span>
-        </label>
-        <button type="submit" class="form-submit" id="form-submit">Contact us →</button>
-      </div>
-      <div class="form-message" id="form-message"></div>
-    </form>
   </section>
 
 </div><!-- /page-wrap -->
@@ -569,27 +544,6 @@ document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('cl
   });
 }));
 
-/* ── contact form ── */
-const form   = document.getElementById('contact-form');
-const msg    = document.getElementById('form-message');
-const subBtn = document.getElementById('form-submit');
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  const hp = form.querySelector('[name="_gotcha"]');
-  if (hp && hp.value) return;
-  subBtn.disabled = true; subBtn.textContent = '전송 중...';
-  msg.className = 'form-message';
-  try {
-    const res = await fetch(form.action, { method:'POST', body: new FormData(form), headers:{'Accept':'application/json'} });
-    if (res.ok) {
-      msg.textContent = '메시지가 전송되었습니다. 빠른 시일 내 연락드릴게요 :)';
-      msg.className = 'form-message success'; form.reset();
-    } else throw 0;
-  } catch {
-    msg.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';
-    msg.className = 'form-message error';
-  } finally { subBtn.disabled = false; subBtn.textContent = 'Contact us →'; }
-});
 </script>
 </body>
 </html>
