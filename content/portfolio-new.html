@@ -6,7 +6,7 @@
   <title>디자인바이봄 — 봄처럼 따뜻한 디자인</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
       --white: #ffffff;
@@ -62,45 +62,86 @@
     /* ━━ MAIN WRAPPER ━━ */
     .page-wrap { padding-top: var(--nav-h); }
 
-    /* ━━ INTRO (3-line typing) ━━ */
+    /* ━━ INTRO ━━ */
     .site-intro {
       position: relative;
-      min-height: 60vh;
+      min-height: 70vh;
       display: flex;
       align-items: flex-end;
-      padding: 60px var(--px) 48px;
+      padding: 60px var(--px) 56px;
       background: #c9b8a8 center/cover no-repeat;
       overflow: hidden;
     }
     .site-intro::after {
       content: '';
       position: absolute; inset: 0;
-      background: rgba(0,0,0,0.28);
+      background: rgba(0,0,0,0.22);
     }
     .site-intro-text {
       position: relative;
       z-index: 1;
     }
-    .typing-line {
+    .intro-label {
       display: block;
-      font-size: clamp(18px, 2.4vw, 28px);
-      font-weight: 400;
-      line-height: 1.7;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(13px, 1.2vw, 16px);
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .intro-title {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(44px, 6vw, 88px);
       color: #fff;
-      min-height: 1.7em;
+      line-height: 1.0;
       letter-spacing: -0.01em;
+      margin-bottom: 20px;
     }
-    .typing-line.has-cursor::after {
-      content: '';
-      display: inline-block;
-      width: 1.5px;
-      height: 0.9em;
-      background: var(--black);
-      margin-left: 2px;
-      vertical-align: middle;
-      animation: blink 0.7s step-end infinite;
+    .intro-sub {
+      display: block;
+      font-size: clamp(13px, 1.2vw, 16px);
+      font-weight: 300;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.9;
+      letter-spacing: 0.01em;
+      margin-bottom: 32px;
     }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    /* hero top: brand name + divider line */
+    .intro-hero-top {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 1;
+      display: flex; flex-direction: column; align-items: center;
+      padding-top: calc(var(--nav-h) + 20px);
+    }
+    .intro-brand-name {
+      font-size: clamp(16px, 1.6vw, 22px);
+      font-weight: 400;
+      color: #fff;
+      letter-spacing: 0.18em;
+      margin-bottom: 20px;
+    }
+    .intro-divider {
+      width: 100%; height: 1px;
+      background: rgba(255,255,255,0.3);
+    }
+
+    .intro-links { display: flex; flex-direction: column; gap: 0; }
+    .intro-link {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.85);
+      padding: 11px 0;
+      border-top: 1px solid rgba(255,255,255,0.25);
+      width: 180px;
+      transition: color 0.2s;
+      letter-spacing: 0.02em;
+    }
+    .intro-link:last-child { border-bottom: 1px solid rgba(255,255,255,0.25); }
+    .intro-link:hover { color: #fff; }
+    .intro-link-arrow { font-size: 11px; opacity: 0.6; }
 
     /* ━━ FILTER BAR ━━ */
     .filter-bar {
@@ -336,11 +377,20 @@
 <div class="page-wrap">
 
   <!-- ━━ INTRO ━━ -->
-  <div id="home" class="site-intro" style="background-image: url('main-image.jpg')" aria-live="polite">
+  <div id="home" class="site-intro" style="background-image: url('main-image.jpg')">
+    <div class="intro-hero-top">
+      <span class="intro-brand-name">디자인바이봄</span>
+      <div class="intro-divider"></div>
+    </div>
     <div class="site-intro-text">
-      <span class="typing-line" data-text="작은 브랜드를 위한"></span>
-      <span class="typing-line" data-text="상세페이지와 인쇄물 디자인"></span>
-      <span class="typing-line" data-text="디자인바이봄입니다 :)"></span>
+      <span class="intro-label">portfolio</span>
+      <span class="intro-title">selected works</span>
+      <span class="intro-sub">작은 브랜드를 위한<br>상세페이지와 인쇄물 디자인</span>
+      <div class="intro-links">
+        <a href="http://pf.kakao.com/_MxbCCb" class="intro-link" target="_blank" rel="noopener">카카오톡 문의 <span class="intro-link-arrow">↗</span></a>
+        <a href="https://www.instagram.com/designby.bom/" class="intro-link" target="_blank" rel="noopener">인스타그램 <span class="intro-link-arrow">↗</span></a>
+        <a href="https://smartstore.naver.com/designbybom" class="intro-link" target="_blank" rel="noopener">스마트스토어 <span class="intro-link-arrow">↗</span></a>
+      </div>
     </div>
   </div>
 
@@ -480,26 +530,6 @@
 
 /* ── reduced motion ── */
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ── typing ── */
-(function () {
-  const lines = document.querySelectorAll('.typing-line');
-  if (reduced) { lines.forEach(el => { el.textContent = el.dataset.text; }); return; }
-  let idx = 0;
-  function typeLine(el, text, cb) {
-    el.textContent = ''; el.classList.add('has-cursor'); let i = 0;
-    const t = setInterval(() => {
-      el.textContent += text[i++];
-      if (i >= text.length) { clearInterval(t); el.classList.remove('has-cursor'); cb(); }
-    }, 80);
-  }
-  function next() {
-    if (idx >= lines.length) { lines[lines.length-1].classList.add('has-cursor'); return; }
-    const el = lines[idx++];
-    typeLine(el, el.dataset.text, () => setTimeout(next, 160));
-  }
-  setTimeout(next, 400);
-})();
 
 /* ── nav scroll ── */
 const header = document.getElementById('site-header');
