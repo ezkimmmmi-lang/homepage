@@ -228,11 +228,12 @@
 
     /* ━━ FILTER BAR ━━ */
     .filter-bar {
-      display: flex; align-items: stretch; justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding: 0 var(--px);
+      padding: 16px var(--px);
       overflow-x: auto; -webkit-overflow-scrolling: touch;
+      gap: 8px;
     }
     .filter-btn {
       position: relative; padding: 10px 24px;
@@ -733,7 +734,7 @@ const portfolioItems = [
 function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
 
 function renderGrid() {
-  portfolioGrid.innerHTML = portfolioItems.map(item => `
+  portfolioGrid.innerHTML = portfolioItems.filter(item => item.image).map(item => `
     <div class="work-card" tabindex="0" data-category="${esc(item.category)}"
          data-title="${esc(item.title)}" data-cat-label="${esc(item.catLabel||'')}"
          data-brand="${esc(item.brand||'')}" data-planning="${esc(item.planning||'100%')}"
