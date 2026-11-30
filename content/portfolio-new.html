@@ -221,6 +221,27 @@
       .about-bottom { grid-template-columns: 1fr; }
     }
 
+    /* ━━ ABOUT — intro (no photo) ━━ */
+    .about-intro { max-width: 640px; margin-bottom: 64px; }
+    .about-bio { margin: 28px 0; display: flex; flex-direction: column; gap: 14px; }
+    .about-bio p { font-size: 14px; font-weight: 300; line-height: 2; color: var(--gray-mid); }
+    .about-skills { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+    .skill-item { display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--gray-dark); }
+    .skill-item::before { content: ''; width: 20px; height: 1px; background: var(--gray-light); flex-shrink: 0; }
+
+    /* ━━ CONTACT LINKS ━━ */
+    .contact-links { display: flex; flex-direction: column; margin-bottom: 40px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 20px;
+      font-size: 14px; color: var(--gray-dark);
+      padding: 14px 0; border-bottom: 1px solid var(--border); transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--black); }
+    .contact-link-label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gray-light); width: 72px; flex-shrink: 0;
+    }
+
     /* ━━ CONTACT ━━ */
     #contact { border-top: 4px solid var(--black); padding: 72px var(--px); }
     .contact-heading {
@@ -417,43 +438,21 @@
 
   <!-- ━━ ABOUT ━━ -->
   <section id="about">
-    <div class="about-top">
-      <div class="about-left">
-        <h2 class="about-greeting">
-          안녕하세요<br>
-          기록하는 디자이너<br>
-          <strong>김미밈</strong>입니다
-        </h2>
-        <div class="about-cv">
-          <div class="cv-group">
-            <h3>Education</h3>
-            <div class="cv-list">
-              <div class="cv-item">
-                <p class="cv-title">OO대학교 시각디자인학과</p>
-                <p class="cv-period">20XX 졸업</p>
-              </div>
-            </div>
-          </div>
-          <div class="cv-group">
-            <h3>Career</h3>
-            <div class="cv-list">
-              <div class="cv-item">
-                <p class="cv-title">프리랜서 디자이너</p>
-                <p class="cv-period">2023 — 현재</p>
-              </div>
-              <div class="cv-item">
-                <p class="cv-title">공공기관 프로젝트 경력</p>
-                <p class="cv-period">10년+</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="about-photo">
-        <div class="about-photo-inner">
-          <!-- <img src="images/profile.jpg" alt="김미밈"> -->
-          <div class="ph">전신 프로필 사진</div>
-        </div>
+    <div class="about-intro">
+      <h2 class="about-greeting">
+        안녕하세요<br>
+        기록하는 디자이너<br>
+        <strong>김미밈</strong>입니다
+      </h2>
+      <div class="about-bio">
+        <p>
+          10년간 공공기관 프로젝트를 거쳐,<br>
+          이제는 나만의 색깔로 작업을 쌓아가고 있어요.
+        </p>
+        <p>
+          예쁜 디자인보다 마음을 움직이는 디자인을 만듭니다.<br>
+          상세페이지 하나가 구매 결정을 바꾼다고 믿거든요.
+        </p>
       </div>
     </div>
 
@@ -504,6 +503,18 @@
       함께 만들어요<br>
       편하게 연락 주세요 :)
     </h2>
+
+    <div class="contact-links">
+      <a href="https://instagram.com/mimimdesign" class="contact-link" target="_blank" rel="noopener">
+        <span class="contact-link-label">Instagram</span>@mimimdesign
+      </a>
+      <a href="#" class="contact-link">
+        <span class="contact-link-label">Blog</span>기록하는 디자이너 김미밈
+      </a>
+      <a href="#" class="contact-link">
+        <span class="contact-link-label">Store</span>디자인바이봄 (스마트스토어)
+      </a>
+    </div>
 
     <div class="contact-banner">
       <!-- <img src="images/contact-banner.jpg" alt="contact banner"> -->
