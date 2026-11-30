@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>디자인바이봄 — 봄처럼 따뜻한 디자인</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #ffffff;
+      --black: #0d0d0d;
+      --gray-dark: #333;
+      --gray-mid: #777;
+      --gray-light: #aaa;
+      --gray-bg: #f4f4f4;
+      --blue: #2563eb;
+      --border: #e5e5e5;
+      --nav-h: 52px;
+      --gap: 3px;
+      --px: 20px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans KR', sans-serif; background: var(--white); color: var(--black); -webkit-font-smoothing: antialiased; }
+    img { display: block; width: 100%; height: auto; }
+    button { cursor: pointer; background: none; border: none; font-family: inherit; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ━━ NAV ━━ */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 var(--px);
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      z-index: 999;
+    }
+    .nav-logo { display: flex; align-items: center; }
+    .nav-logo img { height: 28px; width: auto; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { font-size: 12px; font-weight: 400; color: var(--gray-mid); letter-spacing: 0.04em; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--black); }
+    .nav-toggle { display: none; flex-direction: column; gap: 4px; width: 20px; }
+    .nav-toggle span { display: block; height: 1px; background: var(--black); }
+    .nav-mobile {
+      display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+      background: var(--white); border-bottom: 1px solid var(--border);
+      padding: 20px var(--px); flex-direction: column; gap: 18px; z-index: 998;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a { font-size: 14px; color: var(--gray-dark); }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+    }
+
+    /* ━━ MAIN WRAPPER ━━ */
+    .page-wrap { padding-top: var(--nav-h); }
+
+    /* ━━ INTRO (3-line typing) ━━ */
+    .site-intro {
+      position: relative;
+      min-height: 60vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 60px var(--px) 48px;
+      background: #c9b8a8 center/cover no-repeat;
+      overflow: hidden;
+    }
+    .site-intro::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.28);
+    }
+    .site-intro-text {
+      position: relative;
+      z-index: 1;
+    }
+    .typing-line {
+      display: block;
+      font-size: clamp(18px, 2.4vw, 28px);
+      font-weight: 400;
+      line-height: 1.7;
+      color: #fff;
+      min-height: 1.7em;
+      letter-spacing: -0.01em;
+    }
+    .typing-line.has-cursor::after {
+      content: '';
+      display: inline-block;
+      width: 1.5px;
+      height: 0.9em;
+      background: var(--black);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 0.7s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ━━ FILTER BAR ━━ */
+    .filter-bar {
+      display: flex; align-items: stretch;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0 var(--px);
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    .filter-btn {
+      position: relative; padding: 10px 16px;
+      font-size: 12px; font-weight: 400; color: var(--gray-mid);
+      letter-spacing: 0.03em; transition: color 0.2s; white-space: nowrap; flex-shrink: 0;
+    }
+    .filter-btn::before {
+      content: ''; position: absolute; top: -1px; left: 50%;
+      transform: translateX(-50%); width: 0; height: 2px;
+      background: var(--black); transition: width 0.2s;
+    }
+    .filter-btn.active { color: var(--black); font-weight: 700; }
+    .filter-btn.active::before { width: 20px; }
+
+    /* ━━ MASONRY GRID ━━ */
+    .portfolio-grid {
+      columns: 3;
+      column-gap: var(--gap);
+      padding: var(--gap);
+    }
+    .work-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      break-inside: avoid;
+      margin-bottom: var(--gap);
+      display: block;
+      aspect-ratio: 1;
+    }
+    .work-card:focus-visible { outline: 2px solid var(--blue); }
+    .work-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .work-card .ph { height: 100%; aspect-ratio: unset; }
+    .work-card:hover img { transform: scale(1.03); }
+
+    /* gradient title (always visible) */
+    .work-card-bottom {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 36px 10px 8px;
+      background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+      pointer-events: none;
+    }
+    .work-card-title { font-size: 12px; font-weight: 700; color: white; line-height: 1.4; }
+
+    /* hover overlay */
+    .work-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0); display: flex; align-items: center; justify-content: center;
+      transition: background 0.4s ease;
+    }
+    .work-overlay-name {
+      font-size: 14px; font-weight: 700; color: rgba(255,255,255,0);
+      transition: color 0.4s ease; text-align: center; padding: 0 16px;
+      position: relative; z-index: 1;
+    }
+    .work-card:hover .work-overlay,
+    .work-card:focus  .work-overlay { background: rgba(0,0,0,0.75); }
+    .work-card:hover  .work-overlay-name,
+    .work-card:focus  .work-overlay-name { color: white; }
+
+    /* mobile: title below */
+    .work-title-below { display: none; font-size: 12px; font-weight: 500; color: var(--gray-dark); padding: 6px 2px 0; }
+    @media (hover: none) { .work-title-below { display: block; } }
+
+    .work-card[hidden] { display: none; }
+
+    @media (max-width: 768px) { .portfolio-grid { columns: 2; } }
+    @media (max-width: 400px)  { .portfolio-grid { columns: 1; } }
+
+    /* placeholder image helpers (remove when real images added) */
+    .ph { width: 100%; background: var(--gray-bg); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--gray-light); letter-spacing: 0.06em; }
+    .ph-sq  { aspect-ratio: 1; }
+    .ph-ls  { aspect-ratio: 4/3; }
+    .ph-pt  { aspect-ratio: 3/4; }
+    .ph-xt  { aspect-ratio: 2/3; }
+
+    /* ━━ ABOUT ━━ */
+    #about { border-top: 4px solid var(--black); padding: 72px var(--px); }
+    .about-top {
+      display: grid; grid-template-columns: 1fr 320px; gap: 60px; align-items: start; margin-bottom: 64px;
+    }
+    .about-greeting {
+      font-size: clamp(28px, 3vw, 44px); font-weight: 400; line-height: 1.4;
+      letter-spacing: -0.02em; margin-bottom: 48px;
+    }
+    .about-greeting strong { font-weight: 700; }
+    .about-cv { display: flex; flex-direction: column; gap: 32px; }
+    .cv-group h3 {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 14px;
+    }
+    .cv-list { display: flex; flex-direction: column; gap: 14px; }
+    .cv-item .cv-title { font-size: 14px; font-weight: 500; }
+    .cv-item .cv-period { font-size: 12px; font-weight: 300; color: var(--gray-mid); margin-top: 2px; }
+    .about-photo { position: sticky; top: calc(var(--nav-h) + 16px); }
+    .about-photo-inner { background: var(--gray-bg); overflow: hidden; filter: grayscale(100%); }
+    .about-photo-inner .ph { aspect-ratio: 2/3; min-height: 360px; }
+    .about-photo-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .about-bottom {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      padding-top: 48px; border-top: 1px solid var(--border);
+    }
+    .about-col h3 {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 20px;
+    }
+    .cert-list { display: flex; flex-direction: column; }
+    .cert-item { font-size: 14px; color: var(--gray-dark); padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .skill-tiers { display: flex; flex-direction: column; gap: 24px; }
+    .skill-tier-label { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; color: var(--gray-mid); margin-bottom: 8px; text-transform: uppercase; }
+    .skill-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; background: var(--gray-bg); border-radius: 3px; font-size: 12px; font-weight: 500; color: var(--gray-dark); }
+    .badge-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+    .tier-high .badge-dot { background: var(--black); }
+    .tier-mid  .badge-dot { background: var(--gray-mid); }
+    .tier-low  .badge-dot { background: var(--gray-light); }
+
+    @media (max-width: 768px) {
+      .about-top { grid-template-columns: 1fr; }
+      .about-photo { position: static; max-width: 240px; }
+      .about-bottom { grid-template-columns: 1fr; }
+    }
+
+    /* ━━ ABOUT — intro (no photo) ━━ */
+    .about-intro { max-width: 640px; margin-bottom: 64px; }
+    .about-bio { margin: 28px 0; display: flex; flex-direction: column; gap: 14px; }
+    .about-bio p { font-size: 14px; font-weight: 300; line-height: 2; color: var(--gray-mid); }
+    .about-skills { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+    .skill-item { display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--gray-dark); }
+    .skill-item::before { content: ''; width: 20px; height: 1px; background: var(--gray-light); flex-shrink: 0; }
+
+    /* ━━ CONTACT LINKS ━━ */
+    .contact-links { display: flex; flex-direction: column; margin-bottom: 40px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 20px;
+      font-size: 14px; color: var(--gray-dark);
+      padding: 14px 0; border-bottom: 1px solid var(--border); transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--black); }
+    .contact-link-label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gray-light); width: 72px; flex-shrink: 0;
+    }
+
+    /* ━━ CONTACT ━━ */
+    #contact { border-top: 4px solid var(--black); padding: 72px var(--px); }
+    .contact-heading {
+      font-size: clamp(28px, 3.5vw, 48px); font-weight: 700; line-height: 1.25;
+      letter-spacing: -0.02em; margin-bottom: 40px;
+    }
+    .contact-banner {
+      width: 100%; aspect-ratio: 21/5; background: var(--gray-bg); overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; color: var(--gray-light); letter-spacing: 0.08em; margin-bottom: 48px;
+    }
+    .contact-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .contact-form { max-width: 720px; }
+    .input-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .form-input, .form-textarea {
+      width: 100%; padding: 14px 16px; background: var(--gray-bg);
+      border: none; border-radius: 3px; font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13px; color: var(--black); outline: none; transition: background 0.2s; -webkit-appearance: none;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--gray-light); }
+    .form-input:focus, .form-textarea:focus { background: #eaeaea; }
+    .form-textarea { display: block; min-height: 160px; resize: vertical; margin-bottom: 16px; line-height: 1.7; }
+    .form-footer { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .form-privacy { display: flex; align-items: flex-start; gap: 8px; font-size: 11px; color: var(--gray-mid); line-height: 1.6; cursor: pointer; max-width: 460px; }
+    .form-privacy input { margin-top: 2px; width: 13px; height: 13px; flex-shrink: 0; accent-color: var(--black); }
+    .form-honeypot { display: none !important; }
+    .form-submit {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px; background: var(--black); color: white;
+      font-family: 'Noto Sans KR', sans-serif; font-size: 13px; font-weight: 500;
+      letter-spacing: 0.03em; border-radius: 3px; transition: background 0.2s; white-space: nowrap;
+    }
+    .form-submit:hover { background: #333; }
+    .form-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .form-message { margin-top: 14px; padding: 12px 16px; border-radius: 3px; font-size: 13px; display: none; }
+    .form-message.success { background: #f0fdf4; color: #15803d; display: block; }
+    .form-message.error   { background: #fef2f2; color: #dc2626; display: block; }
+    @media (max-width: 640px) {
+      .input-row { grid-template-columns: 1fr; }
+      .form-footer { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ━━ FOOTER ━━ */
+    .site-footer {
+      background: #5d4c3f; color: white; padding: 28px var(--px);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-logo img { height: 32px; width: auto; filter: brightness(0) invert(1); }
+    .footer-email { font-size: 12px; color: rgba(255,255,255,0.5); }
+    .footer-copy  { font-size: 10px; color: rgba(255,255,255,0.3); }
+    @media (max-width: 640px) { .site-footer { flex-direction: column; align-items: flex-start; gap: 8px; } }
+
+    /* ━━ REDUCED MOTION ━━ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ━━ HEADER ━━ -->
+<header class="site-header" id="site-header">
+  <a href="#home" class="nav-logo"><img src="logo.svg" alt="디자인바이봄"></a>
+  <ul class="nav-links">
+    <li><a href="#home"      data-nav="home">Home</a></li>
+    <li><a href="#portfolio" data-nav="portfolio">Portfolio</a></li>
+    <li><a href="#contact"   data-nav="contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" aria-label="메뉴" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<nav class="nav-mobile" id="nav-mobile">
+  <a href="#home">Home</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- ━━ INTRO ━━ -->
+  <div id="home" class="site-intro" style="background-image: url('메인이미지.jpg')" aria-live="polite">
+    <div class="site-intro-text">
+      <span class="typing-line" data-text="작은 브랜드를 위한"></span>
+      <span class="typing-line" data-text="상세페이지와 인쇄물 디자인"></span>
+      <span class="typing-line" data-text="디자인바이봄입니다 :)"></span>
+    </div>
+  </div>
+
+  <!-- ━━ PORTFOLIO ━━ -->
+  <section id="portfolio">
+
+    <div class="filter-bar" role="tablist">
+      <button class="filter-btn active" data-cat="all"       role="tab" aria-selected="true">All</button>
+      <button class="filter-btn"        data-cat="상세페이지"  role="tab" aria-selected="false">상세페이지</button>
+      <button class="filter-btn"        data-cat="편집디자인"  role="tab" aria-selected="false">편집 디자인</button>
+      <button class="filter-btn"        data-cat="블로그디자인" role="tab" aria-selected="false">블로그 디자인</button>
+      <button class="filter-btn"        data-cat="콘텐츠디자인" role="tab" aria-selected="false">콘텐츠 디자인</button>
+      <button class="filter-btn"        data-cat="로고디자인"  role="tab" aria-selected="false">로고 디자인</button>
+    </div>
+
+    <div class="portfolio-grid" id="portfolio-grid">
+
+      <!-- 이미지 삽입 방법: <img src="images/work-01.jpg" alt="작품명"> 으로 .ph div를 교체하세요 -->
+
+      <div class="work-card" tabindex="0" data-category="상세페이지">
+        <div class="ph ph-ls">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">서귀보감 레드향</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">서귀보감 레드향</p></div>
+        <p class="work-title-below">서귀보감 레드향</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="편집디자인">
+        <div class="ph ph-sq">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">편집 디자인 01</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">편집 디자인 01</p></div>
+        <p class="work-title-below">편집 디자인 01</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="상세페이지">
+        <div class="ph ph-pt">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">상세페이지 02</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">상세페이지 02</p></div>
+        <p class="work-title-below">상세페이지 02</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="블로그디자인">
+        <div class="ph ph-sq">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">블로그 디자인 01</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">블로그 디자인 01</p></div>
+        <p class="work-title-below">블로그 디자인 01</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="콘텐츠디자인">
+        <div class="ph ph-xt">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">콘텐츠 디자인 01</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">콘텐츠 디자인 01</p></div>
+        <p class="work-title-below">콘텐츠 디자인 01</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="상세페이지">
+        <div class="ph ph-ls">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">상세페이지 03</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">상세페이지 03</p></div>
+        <p class="work-title-below">상세페이지 03</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="로고디자인">
+        <div class="ph ph-sq">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">로고 디자인 01</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">로고 디자인 01</p></div>
+        <p class="work-title-below">로고 디자인 01</p>
+      </div>
+
+
+      <div class="work-card" tabindex="0" data-category="편집디자인">
+        <div class="ph ph-pt">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">편집 디자인 02</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">편집 디자인 02</p></div>
+        <p class="work-title-below">편집 디자인 02</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="상세페이지">
+        <div class="ph ph-sq">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">상세페이지 04</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">상세페이지 04</p></div>
+        <p class="work-title-below">상세페이지 04</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="블로그디자인">
+        <div class="ph ph-xt">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">블로그 디자인 02</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">블로그 디자인 02</p></div>
+        <p class="work-title-below">블로그 디자인 02</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="콘텐츠디자인">
+        <div class="ph ph-ls">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">콘텐츠 디자인 02</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">콘텐츠 디자인 02</p></div>
+        <p class="work-title-below">콘텐츠 디자인 02</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ━━ CONTACT ━━ -->
+  <section id="contact">
+    <h2 class="contact-heading">
+      함께 만들어요<br>
+      편하게 연락 주세요 :)
+    </h2>
+
+    <div class="contact-links">
+      <a href="http://pf.kakao.com/_MxbCCb" class="contact-link" target="_blank" rel="noopener">
+        <span class="contact-link-label">Kakao</span>디자인바이봄
+      </a>
+      <a href="https://www.instagram.com/designby.bom/" class="contact-link" target="_blank" rel="noopener">
+        <span class="contact-link-label">Instagram</span>@designby.bom
+      </a>
+      <a href="https://blog.naver.com/designbybom" class="contact-link" target="_blank" rel="noopener">
+        <span class="contact-link-label">Blog</span>디자인바이봄 블로그
+      </a>
+      <a href="https://smartstore.naver.com/designbybom" class="contact-link" target="_blank" rel="noopener">
+        <span class="contact-link-label">Store</span>디자인바이봄 (스마트스토어)
+      </a>
+    </div>
+
+  </section>
+
+</div><!-- /page-wrap -->
+
+<!-- ━━ FOOTER ━━ -->
+<footer class="site-footer">
+  <div class="footer-logo"><img src="logo.svg" alt="디자인바이봄"></div>
+  <div class="footer-email">designbybom@naver.com</div>
+  <div class="footer-copy">카카오톡 채널 · 디자인바이봄 검색</div>
+</footer>
+
+<script>
+'use strict';
+
+/* ── reduced motion ── */
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── typing ── */
+(function () {
+  const lines = document.querySelectorAll('.typing-line');
+  if (reduced) { lines.forEach(el => { el.textContent = el.dataset.text; }); return; }
+  let idx = 0;
+  function typeLine(el, text, cb) {
+    el.textContent = ''; el.classList.add('has-cursor'); let i = 0;
+    const t = setInterval(() => {
+      el.textContent += text[i++];
+      if (i >= text.length) { clearInterval(t); el.classList.remove('has-cursor'); cb(); }
+    }, 80);
+  }
+  function next() {
+    if (idx >= lines.length) { lines[lines.length-1].classList.add('has-cursor'); return; }
+    const el = lines[idx++];
+    typeLine(el, el.dataset.text, () => setTimeout(next, 160));
+  }
+  setTimeout(next, 400);
+})();
+
+/* ── nav scroll ── */
+const header = document.getElementById('site-header');
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+
+/* ── active nav ── */
+const navLinks = document.querySelectorAll('.nav-links a[data-nav]');
+const sections = document.querySelectorAll('[id]');
+new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting)
+      navLinks.forEach(a => a.classList.toggle('active', a.dataset.nav === e.target.id));
+  });
+}, { threshold: 0.3, rootMargin: `-${52}px 0px 0px 0px` }).observe
+  ? (sections.forEach(s => {
+      new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting)
+            navLinks.forEach(a => a.classList.toggle('active', a.dataset.nav === e.target.id));
+        });
+      }, { threshold: 0.3, rootMargin: '-52px 0px 0px 0px' }).observe(s);
+    }))
+  : null;
+
+/* ── mobile nav ── */
+const toggle = document.getElementById('nav-toggle');
+const mob    = document.getElementById('nav-mobile');
+toggle.addEventListener('click', () => {
+  const open = mob.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', String(open));
+});
+mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  mob.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false');
+}));
+
+/* ── filter ── */
+document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
+  const cat = btn.dataset.cat;
+  document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+  btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+  document.querySelectorAll('.work-card[data-category]').forEach(card => {
+    (cat === 'all' || card.dataset.category === cat)
+      ? card.removeAttribute('hidden')
+      : card.setAttribute('hidden','');
+  });
+}));
+
+</script>
+</body>
+</html>
