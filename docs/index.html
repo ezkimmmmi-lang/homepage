@@ -254,7 +254,8 @@
     }
 
     /* ━━ CONTACT ━━ */
-    #contact { padding: 72px var(--px); }
+    #contact { padding: 72px var(--px); display: none; }
+    #contact.visible { display: block; }
     .contact-heading {
       font-size: clamp(28px, 3.5vw, 48px); font-weight: 700; line-height: 1.25;
       letter-spacing: -0.02em; margin-bottom: 40px;
@@ -320,6 +321,7 @@
   <ul class="nav-links">
     <li><a href="#home"      data-nav="home">Home</a></li>
     <li><a href="#portfolio" data-nav="portfolio" id="nav-portfolio">Portfolio</a></li>
+    <li><a href="#contact"   data-nav="contact" id="nav-contact">Contact</a></li>
   </ul>
   <button class="nav-toggle" id="nav-toggle" aria-label="메뉴" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -328,6 +330,7 @@
 <nav class="nav-mobile" id="nav-mobile">
   <a href="#home">Home</a>
   <a href="#portfolio" id="mob-portfolio">Portfolio</a>
+  <a href="#contact" id="mob-contact">Contact</a>
 </nav>
 
 <div class="page-wrap">
@@ -531,6 +534,17 @@ toggle.addEventListener('click', () => {
 mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   mob.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false');
 }));
+
+/* ── contact: hidden by default, show on Contact click ── */
+const contactSection = document.getElementById('contact');
+function showContact(e) {
+  e.preventDefault();
+  contactSection.classList.add('visible');
+  contactSection.scrollIntoView({ behavior: 'smooth' });
+}
+document.getElementById('nav-contact').addEventListener('click', showContact);
+const mobContact = document.getElementById('mob-contact');
+if (mobContact) mobContact.addEventListener('click', showContact);
 
 /* ── filter bar: hidden by default, show on Portfolio click ── */
 const filterBar = document.querySelector('.filter-bar');
