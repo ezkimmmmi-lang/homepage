@@ -152,8 +152,9 @@
       letter-spacing: 0.02em;
     }
     .intro-link:last-child { border-bottom: 1px solid rgba(255,255,255,0.25); }
-    .intro-link:hover { color: #fff; }
-    .intro-link-arrow { font-size: 11px; opacity: 0.6; }
+    .intro-link:hover { color: #fff; letter-spacing: 0.06em; }
+    .intro-link:hover .intro-link-arrow { transform: translate(3px, -3px); opacity: 1; }
+    .intro-link-arrow { font-size: 11px; opacity: 0.6; transition: transform 0.2s, opacity 0.2s; display: inline-block; }
 
     /* ━━ FILTER BAR ━━ */
     .filter-bar {
