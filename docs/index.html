@@ -254,7 +254,7 @@
     }
 
     /* ━━ CONTACT ━━ */
-    #contact { border-top: 4px solid var(--black); padding: 72px var(--px); }
+    #contact { padding: 72px var(--px); }
     .contact-heading {
       font-size: clamp(28px, 3.5vw, 48px); font-weight: 700; line-height: 1.25;
       letter-spacing: -0.02em; margin-bottom: 40px;
@@ -319,8 +319,7 @@
   <a href="#home" class="nav-logo"><img src="logo.svg" alt="디자인바이봄"></a>
   <ul class="nav-links">
     <li><a href="#home"      data-nav="home">Home</a></li>
-    <li><a href="#portfolio" data-nav="portfolio">Portfolio</a></li>
-    <li><a href="#contact"   data-nav="contact">Contact</a></li>
+    <li><a href="#portfolio" data-nav="portfolio" id="nav-portfolio">Portfolio</a></li>
   </ul>
   <button class="nav-toggle" id="nav-toggle" aria-label="메뉴" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -328,8 +327,7 @@
 </header>
 <nav class="nav-mobile" id="nav-mobile">
   <a href="#home">Home</a>
-  <a href="#portfolio">Portfolio</a>
-  <a href="#contact">Contact</a>
+  <a href="#portfolio" id="mob-portfolio">Portfolio</a>
 </nav>
 
 <div class="page-wrap">
@@ -534,7 +532,16 @@ mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   mob.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false');
 }));
 
-/* ── filter ── */
+/* ── filter bar: hidden by default, show on Portfolio click ── */
+const filterBar = document.querySelector('.filter-bar');
+filterBar.style.display = 'none';
+
+function showFilterBar() { filterBar.style.display = 'flex'; }
+
+document.getElementById('nav-portfolio').addEventListener('click', showFilterBar);
+const mobPortfolio = document.getElementById('mob-portfolio');
+if (mobPortfolio) mobPortfolio.addEventListener('click', showFilterBar);
+
 document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
   const cat = btn.dataset.cat;
   document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
