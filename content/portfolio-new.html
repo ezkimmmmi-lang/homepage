@@ -174,7 +174,7 @@
       border-bottom: 1px solid var(--border);
     }
     .psh-title {
-      font-size: clamp(56px, 7vw, 100px);
+      font-size: clamp(80px, 10vw, 140px);
       font-weight: 700;
       line-height: 1.1;
       flex: 0 0 32%;
@@ -213,15 +213,10 @@
       display: flex; flex-direction: column; align-items: center;
       padding: 48px 0 72px; gap: 28px;
     }
-    .btn-grid-back {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
-      width: 28px; cursor: pointer; opacity: 0.3; transition: opacity 0.2s;
-    }
-    .btn-grid-back:hover { opacity: 1; }
-    .btn-grid-back span { display: block; width: 12px; height: 12px; background: var(--black); border-radius: 1px; }
     .psf-line { width: 100%; border: none; border-top: 1px solid var(--border); margin-bottom: 28px; }
-    .psf-dots { display: grid; grid-template-columns: repeat(3, 5px); gap: 4px; }
-    .psf-dots span { display: block; width: 5px; height: 5px; background: #ccc; border-radius: 1px; }
+    .psf-dots { display: grid; grid-template-columns: repeat(3, 5px); gap: 4px; cursor: pointer; opacity: 0.3; transition: opacity 0.2s; background: none; border: none; padding: 0; }
+    .psf-dots:hover { opacity: 1; }
+    .psf-dots span { display: block; width: 5px; height: 5px; background: #333; border-radius: 1px; }
     @media (max-width: 768px) {
       .project-detail-header { flex-direction: column; }
       .psh-meta { grid-template-columns: 1fr 1fr; }
@@ -514,12 +509,9 @@
       </div>
       <div class="project-detail-footer">
         <hr class="psf-line">
-        <div class="psf-dots">
+        <button class="psf-dots" id="btn-dots-back" title="목록으로">
           <span></span><span></span><span></span>
           <span></span><span></span><span></span>
-        </div>
-        <button class="btn-grid-back" id="btn-grid-back" title="목록으로">
-          <span></span><span></span><span></span><span></span>
         </button>
       </div>
     </div>
@@ -774,7 +766,7 @@ function hideProjectDetail() {
 }
 
 document.getElementById('project-back').addEventListener('click', hideProjectDetail);
-document.getElementById('btn-grid-back').addEventListener('click', hideProjectDetail);
+document.getElementById('btn-dots-back').addEventListener('click', hideProjectDetail);
 
 document.querySelectorAll('#portfolio-grid .work-card').forEach(card => {
   card.addEventListener('click', () => showProjectDetail(card));
