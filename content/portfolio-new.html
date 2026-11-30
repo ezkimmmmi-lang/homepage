@@ -202,7 +202,7 @@
       display: block; font-size: 13px;
       color: var(--gray-dark); line-height: 1.7;
     }
-    .psh-color-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+    .psh-color-dot { display: block; width: 24px; height: 24px; border-radius: 50%; margin-top: 4px; }
     .project-images {
       display: flex;
       flex-direction: column;
@@ -734,7 +734,7 @@ function showProjectDetail(card) {
     <div><span class="psh-label en">CATEGORY</span><span class="psh-value">${d.catLabel || d.category || ''}</span></div>
     <div><span class="psh-label en">BRAND IDENTITY</span><span class="psh-value">${d.brand || ''}</span></div>
     <div><span class="psh-label">기획 기여도</span><span class="psh-value">${d.planning || '100%'}</span></div>
-    <div><span class="psh-label en">MAIN COLOR</span><span class="psh-value"><span class="psh-color-dot" style="background:${d.color || '#888'}"></span>${d.color || ''}</span></div>
+    <div><span class="psh-label en">MAIN COLOR</span><span class="psh-value"><span class="psh-color-dot" style="background:${d.color || '#888'}"></span></span></div>
     <div><span class="psh-label en">WORKING DAY & COMPANY</span><span class="psh-value">${d.period || ''}</span></div>
     <div><span class="psh-label">디자인 기여도</span><span class="psh-value">${d.design || '100%'}</span></div>
   `;
