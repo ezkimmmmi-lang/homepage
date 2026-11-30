@@ -64,15 +64,30 @@
 
     /* ━━ INTRO (3-line typing) ━━ */
     .site-intro {
-      padding: 28px var(--px) 20px;
+      position: relative;
+      min-height: 60vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 60px var(--px) 48px;
+      background: #c9b8a8 center/cover no-repeat;
+      overflow: hidden;
+    }
+    .site-intro::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.28);
+    }
+    .site-intro-text {
+      position: relative;
+      z-index: 1;
     }
     .typing-line {
       display: block;
-      font-size: clamp(16px, 2vw, 22px);
+      font-size: clamp(18px, 2.4vw, 28px);
       font-weight: 400;
-      line-height: 1.6;
-      color: var(--black);
-      min-height: 1.6em;
+      line-height: 1.7;
+      color: #fff;
+      min-height: 1.7em;
       letter-spacing: -0.01em;
     }
     .typing-line.has-cursor::after {
@@ -326,10 +341,12 @@
 <div class="page-wrap">
 
   <!-- ━━ INTRO ━━ -->
-  <div id="home" class="site-intro" aria-live="polite">
-    <span class="typing-line" data-text="작은 브랜드를 위한"></span>
-    <span class="typing-line" data-text="상세페이지와 인쇄물 디자인"></span>
-    <span class="typing-line" data-text="디자인바이봄입니다 :)"></span>
+  <div id="home" class="site-intro" style="background-image: url('메인이미지.jpg')" aria-live="polite">
+    <div class="site-intro-text">
+      <span class="typing-line" data-text="작은 브랜드를 위한"></span>
+      <span class="typing-line" data-text="상세페이지와 인쇄물 디자인"></span>
+      <span class="typing-line" data-text="디자인바이봄입니다 :)"></span>
+    </div>
   </div>
 
   <!-- ━━ PORTFOLIO ━━ -->
