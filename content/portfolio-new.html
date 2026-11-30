@@ -6,211 +6,134 @@
   <title>mimim design — 기록하는 디자이너 김미밈</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
   <style>
-    /* ━━ TOKENS ━━ */
     :root {
       --white: #ffffff;
       --black: #0d0d0d;
-      --gray-dark: #333333;
-      --gray-mid: #777777;
-      --gray-light: #aaaaaa;
+      --gray-dark: #333;
+      --gray-mid: #777;
+      --gray-light: #aaa;
       --gray-bg: #f4f4f4;
       --blue: #2563eb;
       --border: #e5e5e5;
-      --nav-h: 64px;
-      --px: 72px;
+      --nav-h: 52px;
+      --gap: 3px;
+      --px: 20px;
     }
-    @media (max-width: 768px) { :root { --px: 24px; } }
 
-    /* ━━ RESET ━━ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body { font-family: 'Noto Sans KR', sans-serif; background: var(--white); color: var(--black); -webkit-font-smoothing: antialiased; }
-    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    img { display: block; width: 100%; height: auto; }
     button { cursor: pointer; background: none; border: none; font-family: inherit; }
     a { text-decoration: none; color: inherit; }
     ul { list-style: none; }
 
-    /* ━━ HEADER ━━ */
+    /* ━━ NAV ━━ */
     .site-header {
-      position: fixed; top: 0; left: 0; right: 0;
-      height: var(--nav-h);
+      position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h);
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 var(--px);
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(8px);
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(6px);
       border-bottom: 1px solid var(--border);
       z-index: 999;
-      transition: box-shadow 0.3s;
     }
-    .site-header.scrolled { box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
-    .nav-logo { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
-    .nav-links { display: flex; gap: 40px; }
-    .nav-links a {
-      font-size: 13px; font-weight: 500; color: var(--gray-mid);
-      letter-spacing: 0.02em; position: relative; transition: color 0.2s;
-    }
-    .nav-links a::after {
-      content: ''; position: absolute; bottom: -4px; left: 0;
-      width: 0; height: 1px; background: var(--black); transition: width 0.25s;
-    }
+    .nav-logo { font-size: 13px; font-weight: 700; letter-spacing: 0.01em; }
+    .nav-logo span { font-weight: 300; color: var(--gray-mid); margin-left: 6px; font-size: 11px; letter-spacing: 0.08em; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { font-size: 12px; font-weight: 400; color: var(--gray-mid); letter-spacing: 0.04em; transition: color 0.2s; }
     .nav-links a:hover, .nav-links a.active { color: var(--black); }
-    .nav-links a.active::after { width: 100%; }
-    .nav-toggle { display: none; flex-direction: column; gap: 5px; width: 24px; padding: 4px 0; }
-    .nav-toggle span { display: block; height: 1.5px; background: var(--black); transition: 0.2s; }
+    .nav-toggle { display: none; flex-direction: column; gap: 4px; width: 20px; }
+    .nav-toggle span { display: block; height: 1px; background: var(--black); }
     .nav-mobile {
       display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
       background: var(--white); border-bottom: 1px solid var(--border);
-      padding: 28px var(--px); flex-direction: column; gap: 24px; z-index: 998;
+      padding: 20px var(--px); flex-direction: column; gap: 18px; z-index: 998;
     }
     .nav-mobile.open { display: flex; }
-    .nav-mobile a { font-size: 16px; font-weight: 500; }
-    @media (max-width: 768px) {
+    .nav-mobile a { font-size: 14px; color: var(--gray-dark); }
+    @media (max-width: 640px) {
       .nav-links { display: none; }
       .nav-toggle { display: flex; }
     }
 
-    /* ━━ SECTION BASE ━━ */
-    section { padding: 100px var(--px); }
-    .section-eyebrow {
-      font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--gray-mid); margin-bottom: 32px;
-    }
+    /* ━━ MAIN WRAPPER ━━ */
+    .page-wrap { padding-top: var(--nav-h); }
 
-    /* ━━ HOME ━━ */
-    #home {
-      min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
-      padding-top: calc(var(--nav-h) + 60px); padding-bottom: 60px;
+    /* ━━ INTRO (3-line typing) ━━ */
+    .site-intro {
+      padding: 28px var(--px) 20px;
     }
-    .typing-container { margin-bottom: 40px; }
     .typing-line {
       display: block;
-      font-size: clamp(52px, 8vw, 96px);
-      font-weight: 900; line-height: 1.08; letter-spacing: -0.03em;
-      min-height: 1.12em;
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--black);
+      min-height: 1.6em;
+      letter-spacing: -0.01em;
     }
     .typing-line.has-cursor::after {
-      content: ''; display: inline-block; width: 3px; height: 0.75em;
-      background: var(--black); margin-left: 5px; vertical-align: middle;
-      animation: blink 0.8s step-end infinite;
+      content: '';
+      display: inline-block;
+      width: 1.5px;
+      height: 0.9em;
+      background: var(--black);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 0.7s step-end infinite;
     }
     @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-    .hero-sub {
-      font-size: 15px; font-weight: 300; color: var(--gray-mid);
-      line-height: 2; margin-bottom: 48px;
-    }
-    .scroll-cue {
-      display: inline-flex; align-items: center; gap: 12px;
-      font-size: 11px; letter-spacing: 0.14em; color: var(--gray-light); text-transform: uppercase;
-    }
-    .scroll-cue::before { content: ''; width: 32px; height: 1px; background: var(--gray-light); }
 
-    /* ━━ ABOUT ━━ */
-    #about { border-top: 1px solid var(--border); padding-right: 0; }
-    .about-top {
-      display: grid; grid-template-columns: 1fr 400px;
-      gap: 72px; align-items: start; margin-bottom: 80px;
-    }
-    .about-greeting {
-      font-size: clamp(30px, 3.5vw, 50px); font-weight: 400;
-      line-height: 1.35; letter-spacing: -0.02em; margin-bottom: 48px;
-    }
-    .about-greeting strong { font-weight: 700; }
-    .about-cv { display: flex; flex-direction: column; gap: 36px; }
-    .cv-group h3 {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--blue); margin-bottom: 16px;
-    }
-    .cv-list { display: flex; flex-direction: column; gap: 16px; }
-    .cv-item .cv-title { font-size: 14px; font-weight: 500; }
-    .cv-item .cv-period { font-size: 12px; font-weight: 300; color: var(--gray-mid); margin-top: 2px; }
-    .about-photo { position: sticky; top: calc(var(--nav-h) + 20px); }
-    .about-photo-inner {
-      aspect-ratio: 2/3; background: var(--gray-bg); overflow: hidden;
-      filter: grayscale(100%);
-    }
-    .about-photo-placeholder {
-      width: 100%; height: 100%; min-height: 400px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 12px; color: var(--gray-light); letter-spacing: 0.08em;
-    }
-    .about-bottom {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
-      padding: 60px var(--px) 0 0; border-top: 1px solid var(--border);
-    }
-    .about-col h3 {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--blue); margin-bottom: 24px;
-    }
-    .cert-list { display: flex; flex-direction: column; gap: 0; }
-    .cert-item {
-      font-size: 14px; color: var(--gray-dark);
-      padding: 14px 0; border-bottom: 1px solid var(--border);
-    }
-    .skill-tiers { display: flex; flex-direction: column; gap: 28px; }
-    .skill-tier-label {
-      font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
-      color: var(--gray-mid); margin-bottom: 10px; text-transform: uppercase;
-    }
-    .skill-badges { display: flex; flex-wrap: wrap; gap: 8px; }
-    .skill-badge {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 6px 12px; background: var(--gray-bg); border-radius: 4px;
-      font-size: 12px; font-weight: 500; color: var(--gray-dark);
-    }
-    .badge-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-    .tier-high .badge-dot { background: var(--black); }
-    .tier-mid  .badge-dot { background: var(--gray-mid); }
-    .tier-low  .badge-dot { background: var(--gray-light); }
-
-    @media (max-width: 1024px) { .about-top { grid-template-columns: 1fr 320px; } }
-    @media (max-width: 768px) {
-      #about { padding-right: var(--px); }
-      .about-top { grid-template-columns: 1fr; gap: 40px; }
-      .about-photo { position: static; max-width: 260px; }
-      .about-bottom { grid-template-columns: 1fr; padding-right: 0; }
-    }
-
-    /* ━━ PORTFOLIO ━━ */
-    #portfolio { border-top: 1px solid var(--border); }
+    /* ━━ FILTER BAR ━━ */
     .filter-bar {
       display: flex; align-items: stretch;
-      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      margin-bottom: 36px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0 var(--px);
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
     }
     .filter-btn {
-      position: relative; padding: 15px 22px; white-space: nowrap;
-      font-size: 13px; font-weight: 400; color: var(--gray-mid);
-      letter-spacing: 0.03em; transition: color 0.2s; flex-shrink: 0;
+      position: relative; padding: 10px 16px;
+      font-size: 12px; font-weight: 400; color: var(--gray-mid);
+      letter-spacing: 0.03em; transition: color 0.2s; white-space: nowrap; flex-shrink: 0;
     }
     .filter-btn::before {
       content: ''; position: absolute; top: -1px; left: 50%;
-      transform: translateX(-50%); width: 0; height: 3px;
+      transform: translateX(-50%); width: 0; height: 2px;
       background: var(--black); transition: width 0.2s;
     }
     .filter-btn.active { color: var(--black); font-weight: 700; }
-    .filter-btn.active::before { width: 24px; }
+    .filter-btn.active::before { width: 20px; }
 
+    /* ━━ MASONRY GRID ━━ */
     .portfolio-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+      columns: 3;
+      column-gap: var(--gap);
+      padding: var(--gap);
     }
     .work-card {
-      position: relative; overflow: hidden; cursor: pointer;
-      aspect-ratio: 1; background: var(--gray-bg); outline: none;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      break-inside: avoid;
+      margin-bottom: var(--gap);
+      display: block;
     }
-    .work-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-    .work-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-    .work-card:hover img { transform: scale(1.04); }
+    .work-card:focus-visible { outline: 2px solid var(--blue); }
+    .work-card img { width: 100%; height: auto; display: block; transition: transform 0.5s ease; }
+    .work-card:hover img { transform: scale(1.03); }
 
-    /* gradient + always-left title */
+    /* gradient title (always visible) */
     .work-card-bottom {
       position: absolute; bottom: 0; left: 0; right: 0;
-      padding: 48px 14px 12px;
-      background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+      padding: 36px 10px 8px;
+      background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
       pointer-events: none;
     }
-    .work-card-title { font-size: 13px; font-weight: 700; color: white; line-height: 1.4; }
+    .work-card-title { font-size: 12px; font-weight: 700; color: white; line-height: 1.4; }
 
     /* hover overlay */
     .work-overlay {
@@ -223,94 +146,132 @@
       border: 1px solid rgba(255,255,255,0); transition: border-color 0.4s ease;
     }
     .work-overlay-name {
-      font-size: 15px; font-weight: 700; color: rgba(255,255,255,0);
-      transition: color 0.4s ease; text-align: center; padding: 0 24px;
+      font-size: 14px; font-weight: 700; color: rgba(255,255,255,0);
+      transition: color 0.4s ease; text-align: center; padding: 0 16px;
       position: relative; z-index: 1;
     }
     .work-card:hover .work-overlay,
-    .work-card:focus .work-overlay { background: rgba(0,0,0,0.75); }
-    .work-card:hover .work-overlay::before,
-    .work-card:focus .work-overlay::before { border-color: white; }
-    .work-card:hover .work-overlay-name,
-    .work-card:focus .work-overlay-name { color: white; }
+    .work-card:focus  .work-overlay { background: rgba(0,0,0,0.75); }
+    .work-card:hover  .work-overlay::before,
+    .work-card:focus  .work-overlay::before { border-color: white; }
+    .work-card:hover  .work-overlay-name,
+    .work-card:focus  .work-overlay-name { color: white; }
 
     /* mobile: title below */
-    .work-title-below {
-      display: none; font-size: 13px; font-weight: 500;
-      color: var(--gray-dark); margin-top: 8px; line-height: 1.4;
-    }
+    .work-title-below { display: none; font-size: 12px; font-weight: 500; color: var(--gray-dark); padding: 6px 2px 0; }
     @media (hover: none) { .work-title-below { display: block; } }
 
     .work-card[hidden] { display: none; }
 
-    @media (max-width: 768px) { .portfolio-grid { grid-template-columns: repeat(2,1fr); gap: 12px; } }
-    @media (max-width: 480px) { .portfolio-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .portfolio-grid { columns: 2; } }
+    @media (max-width: 400px)  { .portfolio-grid { columns: 1; } }
+
+    /* placeholder image helpers (remove when real images added) */
+    .ph { width: 100%; background: var(--gray-bg); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--gray-light); letter-spacing: 0.06em; }
+    .ph-sq  { aspect-ratio: 1; }
+    .ph-ls  { aspect-ratio: 4/3; }
+    .ph-pt  { aspect-ratio: 3/4; }
+    .ph-xt  { aspect-ratio: 2/3; }
+
+    /* ━━ ABOUT ━━ */
+    #about { border-top: 4px solid var(--black); padding: 72px var(--px); }
+    .about-top {
+      display: grid; grid-template-columns: 1fr 320px; gap: 60px; align-items: start; margin-bottom: 64px;
+    }
+    .about-greeting {
+      font-size: clamp(28px, 3vw, 44px); font-weight: 400; line-height: 1.4;
+      letter-spacing: -0.02em; margin-bottom: 48px;
+    }
+    .about-greeting strong { font-weight: 700; }
+    .about-cv { display: flex; flex-direction: column; gap: 32px; }
+    .cv-group h3 {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 14px;
+    }
+    .cv-list { display: flex; flex-direction: column; gap: 14px; }
+    .cv-item .cv-title { font-size: 14px; font-weight: 500; }
+    .cv-item .cv-period { font-size: 12px; font-weight: 300; color: var(--gray-mid); margin-top: 2px; }
+    .about-photo { position: sticky; top: calc(var(--nav-h) + 16px); }
+    .about-photo-inner { background: var(--gray-bg); overflow: hidden; filter: grayscale(100%); }
+    .about-photo-inner .ph { aspect-ratio: 2/3; min-height: 360px; }
+    .about-photo-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .about-bottom {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      padding-top: 48px; border-top: 1px solid var(--border);
+    }
+    .about-col h3 {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 20px;
+    }
+    .cert-list { display: flex; flex-direction: column; }
+    .cert-item { font-size: 14px; color: var(--gray-dark); padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .skill-tiers { display: flex; flex-direction: column; gap: 24px; }
+    .skill-tier-label { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; color: var(--gray-mid); margin-bottom: 8px; text-transform: uppercase; }
+    .skill-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; background: var(--gray-bg); border-radius: 3px; font-size: 12px; font-weight: 500; color: var(--gray-dark); }
+    .badge-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+    .tier-high .badge-dot { background: var(--black); }
+    .tier-mid  .badge-dot { background: var(--gray-mid); }
+    .tier-low  .badge-dot { background: var(--gray-light); }
+
+    @media (max-width: 768px) {
+      .about-top { grid-template-columns: 1fr; }
+      .about-photo { position: static; max-width: 240px; }
+      .about-bottom { grid-template-columns: 1fr; }
+    }
 
     /* ━━ CONTACT ━━ */
-    #contact { border-top: 1px solid var(--border); }
+    #contact { border-top: 4px solid var(--black); padding: 72px var(--px); }
     .contact-heading {
-      font-size: clamp(30px, 4vw, 56px); font-weight: 700;
-      line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 48px;
+      font-size: clamp(28px, 3.5vw, 48px); font-weight: 700; line-height: 1.25;
+      letter-spacing: -0.02em; margin-bottom: 40px;
     }
     .contact-banner {
       width: 100%; aspect-ratio: 21/5; background: var(--gray-bg); overflow: hidden;
       display: flex; align-items: center; justify-content: center;
-      font-size: 13px; color: var(--gray-light); letter-spacing: 0.08em;
-      margin-bottom: 56px;
+      font-size: 12px; color: var(--gray-light); letter-spacing: 0.08em; margin-bottom: 48px;
     }
-    .contact-banner img { width: 100%; height: 100%; object-fit: cover; }
-    .contact-form { max-width: 780px; }
-    .input-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .contact-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .contact-form { max-width: 720px; }
+    .input-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px; }
     .form-input, .form-textarea {
-      width: 100%; padding: 15px 18px; background: var(--gray-bg);
-      border: none; border-radius: 4px; font-family: 'Noto Sans KR', sans-serif;
-      font-size: 14px; color: var(--black); outline: none; transition: background 0.2s;
-      -webkit-appearance: none;
+      width: 100%; padding: 14px 16px; background: var(--gray-bg);
+      border: none; border-radius: 3px; font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13px; color: var(--black); outline: none; transition: background 0.2s; -webkit-appearance: none;
     }
     .form-input::placeholder, .form-textarea::placeholder { color: var(--gray-light); }
-    .form-input:focus, .form-textarea:focus { background: #ebebeb; }
-    .form-textarea { display: block; min-height: 180px; resize: vertical; margin-bottom: 20px; line-height: 1.7; }
-    .form-footer { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
-    .form-privacy {
-      display: flex; align-items: flex-start; gap: 10px;
-      font-size: 12px; color: var(--gray-mid); line-height: 1.6; cursor: pointer; max-width: 480px;
-    }
-    .form-privacy input[type="checkbox"] { margin-top: 2px; width: 14px; height: 14px; flex-shrink: 0; accent-color: var(--black); }
+    .form-input:focus, .form-textarea:focus { background: #eaeaea; }
+    .form-textarea { display: block; min-height: 160px; resize: vertical; margin-bottom: 16px; line-height: 1.7; }
+    .form-footer { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .form-privacy { display: flex; align-items: flex-start; gap: 8px; font-size: 11px; color: var(--gray-mid); line-height: 1.6; cursor: pointer; max-width: 460px; }
+    .form-privacy input { margin-top: 2px; width: 13px; height: 13px; flex-shrink: 0; accent-color: var(--black); }
     .form-honeypot { display: none !important; }
     .form-submit {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 14px 32px; background: var(--black); color: white;
+      padding: 13px 28px; background: var(--black); color: white;
       font-family: 'Noto Sans KR', sans-serif; font-size: 13px; font-weight: 500;
-      letter-spacing: 0.04em; border-radius: 4px; transition: background 0.2s; white-space: nowrap;
+      letter-spacing: 0.03em; border-radius: 3px; transition: background 0.2s; white-space: nowrap;
     }
-    .form-submit:hover { background: var(--gray-dark); }
+    .form-submit:hover { background: #333; }
     .form-submit:disabled { opacity: 0.5; cursor: not-allowed; }
-    .form-message { margin-top: 16px; padding: 14px 18px; border-radius: 4px; font-size: 13px; display: none; }
+    .form-message { margin-top: 14px; padding: 12px 16px; border-radius: 3px; font-size: 13px; display: none; }
     .form-message.success { background: #f0fdf4; color: #15803d; display: block; }
     .form-message.error   { background: #fef2f2; color: #dc2626; display: block; }
-
-    @media (max-width: 768px) {
+    @media (max-width: 640px) {
       .input-row { grid-template-columns: 1fr; }
       .form-footer { flex-direction: column; align-items: flex-start; }
     }
 
     /* ━━ FOOTER ━━ */
     .site-footer {
-      background: var(--black); color: white;
-      padding: 36px var(--px);
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+      background: var(--black); color: white; padding: 28px var(--px);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
     }
-    .footer-logo { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
-    .footer-email { font-size: 13px; color: rgba(255,255,255,0.55); }
-    .footer-copy  { font-size: 11px; color: rgba(255,255,255,0.35); }
-    @media (max-width: 768px) { .site-footer { flex-direction: column; align-items: flex-start; gap: 12px; } }
-
-    /* ━━ PLACEHOLDER ━━ */
-    .img-placeholder {
-      width: 100%; height: 100%; min-height: 200px;
-      display: flex; align-items: center; justify-content: center;
-      background: var(--gray-bg); font-size: 11px; color: var(--gray-light); letter-spacing: 0.06em;
-    }
+    .footer-logo { font-size: 14px; font-weight: 700; }
+    .footer-email { font-size: 12px; color: rgba(255,255,255,0.5); }
+    .footer-copy  { font-size: 10px; color: rgba(255,255,255,0.3); }
+    @media (max-width: 640px) { .site-footer { flex-direction: column; align-items: flex-start; gap: 8px; } }
 
     /* ━━ REDUCED MOTION ━━ */
     @media (prefers-reduced-motion: reduce) {
@@ -321,45 +282,141 @@
 </head>
 <body>
 
-<!-- ━━━━ HEADER ━━━━ -->
+<!-- ━━ HEADER ━━ -->
 <header class="site-header" id="site-header">
-  <a href="#home" class="nav-logo">mimim</a>
+  <a href="#home" class="nav-logo">mimim<span>기록하는 디자이너</span></a>
   <ul class="nav-links">
     <li><a href="#home"      data-nav="home">Home</a></li>
     <li><a href="#about"     data-nav="about">About</a></li>
     <li><a href="#portfolio" data-nav="portfolio">Portfolio</a></li>
     <li><a href="#contact"   data-nav="contact">Contact</a></li>
   </ul>
-  <button class="nav-toggle" id="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">
+  <button class="nav-toggle" id="nav-toggle" aria-label="메뉴" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </header>
-<nav class="nav-mobile" id="nav-mobile" aria-label="모바일 메뉴">
+<nav class="nav-mobile" id="nav-mobile">
   <a href="#home">Home</a>
   <a href="#about">About</a>
   <a href="#portfolio">Portfolio</a>
   <a href="#contact">Contact</a>
 </nav>
 
-<main>
+<div class="page-wrap">
 
-  <!-- ━━━━ HOME ━━━━ -->
-  <section id="home">
-    <div class="typing-container" aria-live="polite">
-      <span class="typing-line" data-text="마음이"></span>
-      <span class="typing-line" data-text="움직여야"></span>
-      <span class="typing-line" data-text="팔립니다"></span>
+  <!-- ━━ INTRO ━━ -->
+  <div id="home" class="site-intro" aria-live="polite">
+    <span class="typing-line" data-text="마음이 움직여야"></span>
+    <span class="typing-line" data-text="디자인에 이유가 생깁니다"></span>
+    <span class="typing-line" data-text="기록하는 디자이너 김미밈입니다"></span>
+  </div>
+
+  <!-- ━━ PORTFOLIO ━━ -->
+  <section id="portfolio">
+
+    <div class="filter-bar" role="tablist">
+      <button class="filter-btn active" data-cat="all"       role="tab" aria-selected="true">All</button>
+      <button class="filter-btn"        data-cat="상세페이지"  role="tab" aria-selected="false">상세페이지</button>
+      <button class="filter-btn"        data-cat="편집디자인"  role="tab" aria-selected="false">편집 디자인</button>
+      <button class="filter-btn"        data-cat="블로그디자인" role="tab" aria-selected="false">블로그 디자인</button>
+      <button class="filter-btn"        data-cat="콘텐츠디자인" role="tab" aria-selected="false">콘텐츠 디자인</button>
+      <button class="filter-btn"        data-cat="로고디자인"  role="tab" aria-selected="false">로고 디자인</button>
+      <button class="filter-btn"        data-cat="영상편집"   role="tab" aria-selected="false">영상편집</button>
     </div>
-    <p class="hero-sub">
-      기획부터 카피, 이미지, 디자인까지<br>
-      상세페이지 전 과정을 함께합니다
-    </p>
-    <div class="scroll-cue" aria-hidden="true">Scroll</div>
+
+    <div class="portfolio-grid" id="portfolio-grid">
+
+      <!-- 이미지 삽입 방법: <img src="images/work-01.jpg" alt="작품명"> 으로 .ph div를 교체하세요 -->
+
+      <div class="work-card" tabindex="0" data-category="상세페이지">
+        <div class="ph ph-ls">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">서귀보감 레드향</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">서귀보감 레드향</p></div>
+        <p class="work-title-below">서귀보감 레드향</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="편집디자인">
+        <div class="ph ph-sq">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">편집 디자인 01</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">편집 디자인 01</p></div>
+        <p class="work-title-below">편집 디자인 01</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="상세페이지">
+        <div class="ph ph-pt">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">상세페이지 02</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">상세페이지 02</p></div>
+        <p class="work-title-below">상세페이지 02</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="블로그디자인">
+        <div class="ph ph-sq">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">블로그 디자인 01</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">블로그 디자인 01</p></div>
+        <p class="work-title-below">블로그 디자인 01</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="콘텐츠디자인">
+        <div class="ph ph-xt">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">콘텐츠 디자인 01</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">콘텐츠 디자인 01</p></div>
+        <p class="work-title-below">콘텐츠 디자인 01</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="상세페이지">
+        <div class="ph ph-ls">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">상세페이지 03</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">상세페이지 03</p></div>
+        <p class="work-title-below">상세페이지 03</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="로고디자인">
+        <div class="ph ph-sq">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">로고 디자인 01</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">로고 디자인 01</p></div>
+        <p class="work-title-below">로고 디자인 01</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="영상편집">
+        <div class="ph ph-ls">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">영상편집 01</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">영상편집 01</p></div>
+        <p class="work-title-below">영상편집 01</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="편집디자인">
+        <div class="ph ph-pt">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">편집 디자인 02</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">편집 디자인 02</p></div>
+        <p class="work-title-below">편집 디자인 02</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="상세페이지">
+        <div class="ph ph-sq">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">상세페이지 04</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">상세페이지 04</p></div>
+        <p class="work-title-below">상세페이지 04</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="블로그디자인">
+        <div class="ph ph-xt">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">블로그 디자인 02</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">블로그 디자인 02</p></div>
+        <p class="work-title-below">블로그 디자인 02</p>
+      </div>
+
+      <div class="work-card" tabindex="0" data-category="콘텐츠디자인">
+        <div class="ph ph-ls">이미지 삽입</div>
+        <div class="work-card-bottom"><p class="work-card-title">콘텐츠 디자인 02</p></div>
+        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">콘텐츠 디자인 02</p></div>
+        <p class="work-title-below">콘텐츠 디자인 02</p>
+      </div>
+
+    </div>
   </section>
 
-  <!-- ━━━━ ABOUT ━━━━ -->
+  <!-- ━━ ABOUT ━━ -->
   <section id="about">
-    <p class="section-eyebrow">About</p>
     <div class="about-top">
       <div class="about-left">
         <h2 class="about-greeting">
@@ -394,9 +451,8 @@
       </div>
       <div class="about-photo">
         <div class="about-photo-inner">
-          <!-- 전신 흑백 사진을 넣어주세요 -->
           <!-- <img src="images/profile.jpg" alt="김미밈"> -->
-          <div class="about-photo-placeholder">전신 프로필 사진</div>
+          <div class="ph">전신 프로필 사진</div>
         </div>
       </div>
     </div>
@@ -442,273 +498,145 @@
     </div>
   </section>
 
-  <!-- ━━━━ PORTFOLIO ━━━━ -->
-  <section id="portfolio">
-    <p class="section-eyebrow">Portfolio</p>
-    <div class="filter-bar" role="tablist" aria-label="카테고리 필터">
-      <button class="filter-btn active" data-cat="all"      role="tab" aria-selected="true">All</button>
-      <button class="filter-btn"        data-cat="상세페이지"  role="tab" aria-selected="false">상세페이지</button>
-      <button class="filter-btn"        data-cat="편집디자인"  role="tab" aria-selected="false">편집 디자인</button>
-      <button class="filter-btn"        data-cat="블로그디자인" role="tab" aria-selected="false">블로그 디자인</button>
-      <button class="filter-btn"        data-cat="콘텐츠디자인" role="tab" aria-selected="false">콘텐츠 디자인</button>
-      <button class="filter-btn"        data-cat="로고디자인"  role="tab" aria-selected="false">로고 디자인</button>
-      <button class="filter-btn"        data-cat="영상편집"   role="tab" aria-selected="false">영상편집</button>
-    </div>
-
-    <div class="portfolio-grid" id="portfolio-grid">
-
-      <div class="work-card" tabindex="0" data-category="상세페이지" aria-label="서귀보감 레드향">
-        <!-- <img src="images/work-01.jpg" alt="서귀보감 레드향"> -->
-        <div class="img-placeholder">이미지 삽입</div>
-        <div class="work-card-bottom"><p class="work-card-title">서귀보감 레드향</p></div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">서귀보감 레드향</p></div>
-        <p class="work-title-below">서귀보감 레드향</p>
-      </div>
-
-      <div class="work-card" tabindex="0" data-category="상세페이지" aria-label="상세페이지 02">
-        <div class="img-placeholder">이미지 삽입</div>
-        <div class="work-card-bottom"><p class="work-card-title">상세페이지 02</p></div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">상세페이지 02</p></div>
-        <p class="work-title-below">상세페이지 02</p>
-      </div>
-
-      <div class="work-card" tabindex="0" data-category="편집디자인" aria-label="편집 디자인 01">
-        <div class="img-placeholder">이미지 삽입</div>
-        <div class="work-card-bottom"><p class="work-card-title">편집 디자인 01</p></div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">편집 디자인 01</p></div>
-        <p class="work-title-below">편집 디자인 01</p>
-      </div>
-
-      <div class="work-card" tabindex="0" data-category="블로그디자인" aria-label="블로그 디자인 01">
-        <div class="img-placeholder">이미지 삽입</div>
-        <div class="work-card-bottom"><p class="work-card-title">블로그 디자인 01</p></div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">블로그 디자인 01</p></div>
-        <p class="work-title-below">블로그 디자인 01</p>
-      </div>
-
-      <div class="work-card" tabindex="0" data-category="콘텐츠디자인" aria-label="콘텐츠 디자인 01">
-        <div class="img-placeholder">이미지 삽입</div>
-        <div class="work-card-bottom"><p class="work-card-title">콘텐츠 디자인 01</p></div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">콘텐츠 디자인 01</p></div>
-        <p class="work-title-below">콘텐츠 디자인 01</p>
-      </div>
-
-      <div class="work-card" tabindex="0" data-category="로고디자인" aria-label="로고 디자인 01">
-        <div class="img-placeholder">이미지 삽입</div>
-        <div class="work-card-bottom"><p class="work-card-title">로고 디자인 01</p></div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">로고 디자인 01</p></div>
-        <p class="work-title-below">로고 디자인 01</p>
-      </div>
-
-      <div class="work-card" tabindex="0" data-category="영상편집" aria-label="영상편집 01">
-        <div class="img-placeholder">이미지 삽입</div>
-        <div class="work-card-bottom"><p class="work-card-title">영상편집 01</p></div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">영상편집 01</p></div>
-        <p class="work-title-below">영상편집 01</p>
-      </div>
-
-      <div class="work-card" tabindex="0" data-category="상세페이지" aria-label="상세페이지 03">
-        <div class="img-placeholder">이미지 삽입</div>
-        <div class="work-card-bottom"><p class="work-card-title">상세페이지 03</p></div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">상세페이지 03</p></div>
-        <p class="work-title-below">상세페이지 03</p>
-      </div>
-
-      <div class="work-card" tabindex="0" data-category="편집디자인" aria-label="편집 디자인 02">
-        <div class="img-placeholder">이미지 삽입</div>
-        <div class="work-card-bottom"><p class="work-card-title">편집 디자인 02</p></div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">편집 디자인 02</p></div>
-        <p class="work-title-below">편집 디자인 02</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ━━━━ CONTACT ━━━━ -->
+  <!-- ━━ CONTACT ━━ -->
   <section id="contact">
-    <p class="section-eyebrow">Contact</p>
     <h2 class="contact-heading">
       함께 만들어요<br>
       편하게 연락 주세요 :)
     </h2>
 
     <div class="contact-banner">
-      <!-- 가로 배너 이미지(명찰 목업 등)를 넣어주세요 — 비율 21:5 권장 -->
       <!-- <img src="images/contact-banner.jpg" alt="contact banner"> -->
       배너 이미지를 삽입해 주세요 (21:5 비율)
     </div>
 
     <!--
-      Formspree 연동 방법:
-      1. https://formspree.io 가입
-      2. New Form 생성 후 받은 Form ID를 아래 action URL에 입력
-         예: action="https://formspree.io/f/abcd1234"
+      Formspree 연동:
+      1. formspree.io 가입 → New Form 생성
+      2. 아래 action URL의 YOUR_FORM_ID를 발급받은 ID로 교체
     -->
     <form class="contact-form" id="contact-form"
           action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-
-      <!-- 스팸 방지 허니팟 -->
       <input class="form-honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
-
       <div class="input-row">
         <input class="form-input" type="text"  name="name"  placeholder="이름 *"   required autocomplete="name">
         <input class="form-input" type="email" name="email" placeholder="이메일 *"  required autocomplete="email">
         <input class="form-input" type="tel"   name="phone" placeholder="연락처"            autocomplete="tel">
       </div>
-
-      <textarea class="form-textarea" name="message"
-                placeholder="문의 내용을 입력해 주세요 *" required></textarea>
-
+      <textarea class="form-textarea" name="message" placeholder="문의 내용을 입력해 주세요 *" required></textarea>
       <div class="form-footer">
         <label class="form-privacy">
-          <input type="checkbox" id="privacy-check" required>
-          <span>개인정보(이름·이메일·연락처)를 문의 처리 목적으로 수집·이용하는 데 동의합니다.
-          (보관 기간: 처리 완료 후 6개월)</span>
+          <input type="checkbox" required>
+          <span>개인정보(이름·이메일·연락처)를 문의 처리 목적으로 수집·이용하는 데 동의합니다. (보관: 처리 완료 후 6개월)</span>
         </label>
         <button type="submit" class="form-submit" id="form-submit">Contact us →</button>
       </div>
-
       <div class="form-message" id="form-message"></div>
     </form>
   </section>
 
-</main>
+</div><!-- /page-wrap -->
 
-<!-- ━━━━ FOOTER ━━━━ -->
+<!-- ━━ FOOTER ━━ -->
 <footer class="site-footer">
   <div class="footer-logo">mimim design</div>
-  <div class="footer-email">your@email.com <!-- 이메일을 입력해 주세요 --></div>
+  <div class="footer-email">your@email.com</div>
   <div class="footer-copy">© 2025 mimim design</div>
 </footer>
 
 <script>
 'use strict';
 
-/* ── 1. prefers-reduced-motion ── */
+/* ── reduced motion ── */
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ── 2. Typing animation ── */
-(function initTyping() {
+/* ── typing ── */
+(function () {
   const lines = document.querySelectorAll('.typing-line');
-
-  if (reduced) {
-    lines.forEach(el => { el.textContent = el.dataset.text; });
-    return;
-  }
-
-  let lineIdx = 0;
-
-  function typeLine(el, text, onDone) {
-    el.textContent = '';
-    el.classList.add('has-cursor');
-    let i = 0;
-    const id = setInterval(() => {
+  if (reduced) { lines.forEach(el => { el.textContent = el.dataset.text; }); return; }
+  let idx = 0;
+  function typeLine(el, text, cb) {
+    el.textContent = ''; el.classList.add('has-cursor'); let i = 0;
+    const t = setInterval(() => {
       el.textContent += text[i++];
-      if (i >= text.length) {
-        clearInterval(id);
-        el.classList.remove('has-cursor');
-        onDone();
-      }
-    }, 100);
+      if (i >= text.length) { clearInterval(t); el.classList.remove('has-cursor'); cb(); }
+    }, 80);
   }
-
   function next() {
-    if (lineIdx >= lines.length) {
-      lines[lines.length - 1].classList.add('has-cursor'); // final cursor
-      return;
-    }
-    const el = lines[lineIdx++];
-    typeLine(el, el.dataset.text, () => setTimeout(next, 200));
+    if (idx >= lines.length) { lines[lines.length-1].classList.add('has-cursor'); return; }
+    const el = lines[idx++];
+    typeLine(el, el.dataset.text, () => setTimeout(next, 160));
   }
-
-  setTimeout(next, 500);
+  setTimeout(next, 400);
 })();
 
-/* ── 3. Nav scroll shadow ── */
+/* ── nav scroll ── */
 const header = document.getElementById('site-header');
-window.addEventListener('scroll', () => {
-  header.classList.toggle('scrolled', window.scrollY > 10);
-}, { passive: true });
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
 
-/* ── 4. Active nav link ── */
+/* ── active nav ── */
 const navLinks = document.querySelectorAll('.nav-links a[data-nav]');
-const sections = document.querySelectorAll('section[id]');
-
-const obs = new IntersectionObserver(entries => {
+const sections = document.querySelectorAll('[id]');
+new IntersectionObserver(entries => {
   entries.forEach(e => {
-    if (e.isIntersecting) {
+    if (e.isIntersecting)
       navLinks.forEach(a => a.classList.toggle('active', a.dataset.nav === e.target.id));
-    }
   });
-}, { threshold: 0.35, rootMargin: `-${64}px 0px 0px 0px` });
+}, { threshold: 0.3, rootMargin: `-${52}px 0px 0px 0px` }).observe
+  ? (sections.forEach(s => {
+      new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting)
+            navLinks.forEach(a => a.classList.toggle('active', a.dataset.nav === e.target.id));
+        });
+      }, { threshold: 0.3, rootMargin: '-52px 0px 0px 0px' }).observe(s);
+    }))
+  : null;
 
-sections.forEach(s => obs.observe(s));
-
-/* ── 5. Mobile nav ── */
+/* ── mobile nav ── */
 const toggle = document.getElementById('nav-toggle');
-const mobileNav = document.getElementById('nav-mobile');
-
+const mob    = document.getElementById('nav-mobile');
 toggle.addEventListener('click', () => {
-  const open = mobileNav.classList.toggle('open');
+  const open = mob.classList.toggle('open');
   toggle.setAttribute('aria-expanded', String(open));
 });
-mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  mobileNav.classList.remove('open');
-  toggle.setAttribute('aria-expanded', 'false');
+mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  mob.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false');
 }));
 
-/* ── 6. Portfolio filter ── */
-const filterBtns = document.querySelectorAll('.filter-btn');
-const workCards  = document.querySelectorAll('.work-card[data-category]');
-
-filterBtns.forEach(btn => btn.addEventListener('click', () => {
+/* ── filter ── */
+document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
   const cat = btn.dataset.cat;
-  filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+  document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
   btn.classList.add('active'); btn.setAttribute('aria-selected','true');
-  workCards.forEach(card => {
-    const show = cat === 'all' || card.dataset.category === cat;
-    show ? card.removeAttribute('hidden') : card.setAttribute('hidden','');
+  document.querySelectorAll('.work-card[data-category]').forEach(card => {
+    (cat === 'all' || card.dataset.category === cat)
+      ? card.removeAttribute('hidden')
+      : card.setAttribute('hidden','');
   });
 }));
 
-/* ── 7. Contact form (Formspree) ── */
-const form    = document.getElementById('contact-form');
-const msg     = document.getElementById('form-message');
-const submitBtn = document.getElementById('form-submit');
-
+/* ── contact form ── */
+const form   = document.getElementById('contact-form');
+const msg    = document.getElementById('form-message');
+const subBtn = document.getElementById('form-submit');
 form.addEventListener('submit', async e => {
   e.preventDefault();
-
-  // honeypot
-  const hp = form.querySelector('input[name="_gotcha"]');
+  const hp = form.querySelector('[name="_gotcha"]');
   if (hp && hp.value) return;
-
-  submitBtn.disabled = true;
-  submitBtn.textContent = '전송 중...';
+  subBtn.disabled = true; subBtn.textContent = '전송 중...';
   msg.className = 'form-message';
-
   try {
-    const res = await fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
-    });
+    const res = await fetch(form.action, { method:'POST', body: new FormData(form), headers:{'Accept':'application/json'} });
     if (res.ok) {
-      msg.textContent = '메시지가 전송되었습니다. 빠른 시간 내에 연락드릴게요 :)';
-      msg.className = 'form-message success';
-      form.reset();
-    } else {
-      throw new Error();
-    }
+      msg.textContent = '메시지가 전송되었습니다. 빠른 시일 내 연락드릴게요 :)';
+      msg.className = 'form-message success'; form.reset();
+    } else throw 0;
   } catch {
     msg.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';
     msg.className = 'form-message error';
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Contact us →';
-  }
+  } finally { subBtn.disabled = false; subBtn.textContent = 'Contact us →'; }
 });
 </script>
-
 </body>
 </html>
