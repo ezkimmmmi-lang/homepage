@@ -156,6 +156,66 @@
     .intro-link:hover .intro-link-arrow { transform: translate(3px, -3px); opacity: 1; }
     .intro-link-arrow { font-size: 11px; opacity: 0.6; transition: transform 0.2s, opacity 0.2s; display: inline-block; }
 
+    /* ━━ PROJECT DETAIL VIEW ━━ */
+    .project-detail { display: none; padding-top: var(--nav-h); }
+    .project-detail.visible { display: block; }
+    .project-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--gray-mid); letter-spacing: 0.06em;
+      padding: 20px clamp(40px, 7vw, 100px);
+      transition: color 0.2s;
+    }
+    .project-back:hover { color: var(--black); }
+    .project-detail-header {
+      display: flex; align-items: flex-start;
+      gap: clamp(32px, 5vw, 80px);
+      padding: 32px clamp(40px, 7vw, 100px) 48px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .psh-title {
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 700;
+      line-height: 1.2;
+      flex-shrink: 0;
+      min-width: 160px;
+      max-width: 240px;
+    }
+    .psh-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px 40px;
+      flex: 1;
+    }
+    .psh-label {
+      display: block;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gray-mid); margin-bottom: 8px;
+    }
+    .psh-value {
+      display: block; font-size: 13px;
+      color: var(--gray-dark); line-height: 1.7;
+    }
+    .psh-color-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+    .project-images {
+      columns: 2; column-gap: var(--gap);
+      padding: var(--gap);
+    }
+    .project-images .work-card { aspect-ratio: unset; }
+    .project-images .ph { aspect-ratio: 4/3; }
+    .project-detail-footer {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 48px 0 72px;
+    }
+    .psf-line { width: 100%; border: none; border-top: 1px solid var(--border); margin-bottom: 28px; }
+    .psf-dots { display: grid; grid-template-columns: repeat(3, 5px); gap: 4px; }
+    .psf-dots span { display: block; width: 5px; height: 5px; background: #ccc; border-radius: 1px; }
+    @media (max-width: 768px) {
+      .project-detail-header { flex-direction: column; }
+      .psh-meta { grid-template-columns: 1fr 1fr; }
+    }
+
     /* ━━ FILTER BAR ━━ */
     .filter-bar {
       display: flex; align-items: stretch; justify-content: center;
@@ -176,6 +236,13 @@
     }
     .filter-btn.active { color: var(--black); font-weight: 700; }
     .filter-btn.active::before { width: 20px; }
+    .filter-btn::after {
+      content: ''; position: absolute; bottom: 0; left: 50%;
+      transform: translateX(-50%); width: 0; height: 1px;
+      background: var(--gray-mid); transition: width 0.2s;
+    }
+    .filter-btn:hover::after { width: 60%; }
+    .filter-btn:hover { color: var(--black); }
 
     /* ━━ MASONRY GRID ━━ */
     .portfolio-grid {
@@ -411,6 +478,28 @@
   <!-- ━━ PORTFOLIO ━━ -->
   <section id="portfolio">
 
+    <!-- Project Detail View -->
+    <div class="project-detail" id="project-detail">
+      <button class="project-back" id="project-back">← 목록으로</button>
+      <div class="project-detail-header">
+        <h2 class="psh-title" id="project-title"></h2>
+        <div class="psh-meta" id="project-meta"></div>
+      </div>
+      <div class="project-images" id="project-images">
+        <div class="work-card"><div class="ph ph-ls">이미지</div></div>
+        <div class="work-card"><div class="ph ph-sq">이미지</div></div>
+        <div class="work-card"><div class="ph ph-pt">이미지</div></div>
+        <div class="work-card"><div class="ph ph-ls">이미지</div></div>
+      </div>
+      <div class="project-detail-footer">
+        <hr class="psf-line">
+        <div class="psf-dots">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
     <div class="filter-bar" role="tablist">
       <button class="filter-btn active" data-cat="all"       role="tab" aria-selected="true">All</button>
       <button class="filter-btn"        data-cat="상세페이지"  role="tab" aria-selected="false">상세페이지</button>
@@ -424,14 +513,20 @@
 
       <!-- 이미지 삽입 방법: <img src="images/work-01.jpg" alt="작품명"> 으로 .ph div를 교체하세요 -->
 
-      <div class="work-card" tabindex="0" data-category="상세페이지">
+      <div class="work-card" tabindex="0" data-category="상세페이지"
+           data-title="서귀보감 레드향" data-cat-label="Promotion · Detail page"
+           data-brand="제주 · 프리미엄 · 감성적인" data-planning="100%"
+           data-color="#c0392b" data-period="2025.01 · 서귀보감" data-design="100%">
         <div class="ph ph-ls">이미지 삽입</div>
         <div class="work-card-bottom"><p class="work-card-title">서귀보감 레드향</p></div>
         <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">서귀보감 레드향</p></div>
         <p class="work-title-below">서귀보감 레드향</p>
       </div>
 
-      <div class="work-card" tabindex="0" data-category="편집디자인">
+      <div class="work-card" tabindex="0" data-category="편집디자인"
+           data-title="편집 디자인 01" data-cat-label="Editorial"
+           data-brand="모던 · 클린" data-planning="100%"
+           data-color="#444444" data-period="2024.11 · 클라이언트" data-design="100%">
         <div class="ph ph-sq">이미지 삽입</div>
         <div class="work-card-bottom"><p class="work-card-title">편집 디자인 01</p></div>
         <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">편집 디자인 01</p></div>
@@ -536,8 +631,9 @@
 </div><!-- /page-wrap -->
 
 <!-- ━━ FOOTER ━━ -->
-<footer class="site-footer">
+<footer class="site-footer" style="flex-direction:column;gap:10px;">
   <div class="footer-logo"><img src="logo.svg" alt="디자인바이봄"></div>
+  <div class="footer-copy">© 2025 디자인바이봄. All rights reserved.</div>
 </footer>
 
 <script>
@@ -595,6 +691,8 @@ filterBar.style.display = 'none';
 function showMainView() {
   mainSections.forEach(s => s && (s.style.display = ''));
   contactSection.classList.remove('visible');
+  projectDetail.classList.remove('visible');
+  portfolioGrid.style.display = '';
   window.scrollTo({ top: 0, behavior: 'smooth' });
   updateNav();
 }
@@ -619,6 +717,44 @@ document.querySelector('[data-nav="portfolio"]').addEventListener('click', (e) =
 document.getElementById('nav-portfolio').addEventListener('click', showFilterBar);
 const mobPortfolio = document.getElementById('mob-portfolio');
 if (mobPortfolio) mobPortfolio.addEventListener('click', showFilterBar);
+
+/* ── project detail ── */
+const projectDetail = document.getElementById('project-detail');
+const projectTitle  = document.getElementById('project-title');
+const projectMeta   = document.getElementById('project-meta');
+const portfolioGrid = document.getElementById('portfolio-grid');
+
+function showProjectDetail(card) {
+  const d = card.dataset;
+  projectTitle.textContent = d.title || card.querySelector('.work-card-title')?.textContent || '';
+  projectMeta.innerHTML = `
+    <div><span class="psh-label">CATEGORY</span><span class="psh-value">${d.catLabel || d.category || ''}</span></div>
+    <div><span class="psh-label">BRAND IDENTITY</span><span class="psh-value">${d.brand || ''}</span></div>
+    <div><span class="psh-label">기획 기여도</span><span class="psh-value">${d.planning || '100%'}</span></div>
+    <div><span class="psh-label">MAIN COLOR</span><span class="psh-value"><span class="psh-color-dot" style="background:${d.color || '#888'}"></span>${d.color || ''}</span></div>
+    <div><span class="psh-label">WORKING DAY & COMPANY</span><span class="psh-value">${d.period || ''}</span></div>
+    <div><span class="psh-label">디자인 기여도</span><span class="psh-value">${d.design || '100%'}</span></div>
+  `;
+  filterBar.style.display = 'none';
+  portfolioGrid.style.display = 'none';
+  projectDetail.classList.add('visible');
+  window.scrollTo({ top: 0 });
+  header.classList.add('scrolled');
+}
+
+function hideProjectDetail() {
+  projectDetail.classList.remove('visible');
+  filterBar.style.display = 'flex';
+  portfolioGrid.style.display = '';
+  window.scrollTo({ top: 0 });
+}
+
+document.getElementById('project-back').addEventListener('click', hideProjectDetail);
+
+document.querySelectorAll('#portfolio-grid .work-card').forEach(card => {
+  card.addEventListener('click', () => showProjectDetail(card));
+  card.addEventListener('keydown', e => { if (e.key === 'Enter') showProjectDetail(card); });
+});
 
 document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
   const cat = btn.dataset.cat;
