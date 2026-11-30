@@ -571,6 +571,8 @@
 <script>
 'use strict';
 
+document.addEventListener('contextmenu', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+
 /* ── reduced motion ── */
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
