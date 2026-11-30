@@ -528,73 +528,7 @@
       <button class="filter-btn"        data-cat="로고디자인"  role="tab" aria-selected="false">로고 디자인</button>
     </div>
 
-    <div class="portfolio-grid" id="portfolio-grid">
-
-      <!-- 이미지 삽입 방법: <img src="images/work-01.jpg" alt="작품명"> 으로 .ph div를 교체하세요 -->
-
-      <div class="work-card" tabindex="0" data-category="상세페이지"
-           data-title="서귀보감 레드향" data-cat-label="Promotion · Detail page"
-           data-brand="제주 · 프리미엄 · 감성적인" data-planning="100%"
-           data-color="#c0392b" data-period="2025.01 · 서귀보감" data-design="100%">
-        <div class="ph ph-ls">이미지 삽입</div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">서귀보감 레드향</p></div>
-      </div>
-
-      <div class="work-card" tabindex="0" data-category="편집디자인"
-           data-title="편집 디자인 01" data-cat-label="Editorial"
-           data-brand="모던 · 클린" data-planning="100%"
-           data-color="#444444" data-period="2024.11 · 클라이언트" data-design="100%">
-        <div class="ph ph-sq">이미지 삽입</div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">편집 디자인 01</p></div>
-      </div>
-
-      <div class="work-card" tabindex="0" data-category="상세페이지">
-        <div class="ph ph-pt">이미지 삽입</div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">상세페이지 02</p></div>
-      </div>
-
-      <div class="work-card" tabindex="0" data-category="블로그디자인">
-        <div class="ph ph-sq">이미지 삽입</div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">블로그 디자인 01</p></div>
-      </div>
-
-      <div class="work-card" tabindex="0" data-category="콘텐츠디자인">
-        <div class="ph ph-xt">이미지 삽입</div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">콘텐츠 디자인 01</p></div>
-      </div>
-
-      <div class="work-card" tabindex="0" data-category="상세페이지">
-        <div class="ph ph-ls">이미지 삽입</div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">상세페이지 03</p></div>
-      </div>
-
-      <div class="work-card" tabindex="0" data-category="로고디자인">
-        <div class="ph ph-sq">이미지 삽입</div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">로고 디자인 01</p></div>
-      </div>
-
-
-      <div class="work-card" tabindex="0" data-category="편집디자인">
-        <div class="ph ph-pt">이미지 삽입</div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">편집 디자인 02</p></div>
-      </div>
-
-      <div class="work-card" tabindex="0" data-category="상세페이지">
-        <div class="ph ph-sq">이미지 삽입</div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">상세페이지 04</p></div>
-      </div>
-
-      <div class="work-card" tabindex="0" data-category="블로그디자인">
-        <div class="ph ph-xt">이미지 삽입</div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">블로그 디자인 02</p></div>
-      </div>
-
-      <div class="work-card" tabindex="0" data-category="콘텐츠디자인">
-        <div class="ph ph-ls">이미지 삽입</div>
-        <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">콘텐츠 디자인 02</p></div>
-      </div>
-
-    </div>
+    <div class="portfolio-grid" id="portfolio-grid"></div>
   </section>
 
 
@@ -754,10 +688,48 @@ function hideProjectDetail() {
 
 document.getElementById('btn-dots-back').addEventListener('click', hideProjectDetail);
 
-document.querySelectorAll('#portfolio-grid .work-card').forEach(card => {
-  card.addEventListener('click', () => showProjectDetail(card));
-  card.addEventListener('keydown', e => { if (e.key === 'Enter') showProjectDetail(card); });
-});
+/* ━━ 포트폴리오 데이터 ━━
+   이미지를 추가하려면:
+   1. docs/images/ 폴더에 이미지 파일 업로드
+   2. 아래 배열에 항목 추가: { title, image, category, ... }
+   image 값이 비어 있으면 회색 플레이스홀더가 표시됩니다.
+*/
+const portfolioItems = [
+  { title: '서귀보감 레드향', image: '', category: '상세페이지', catLabel: 'Promotion · Detail page', brand: '제주 · 프리미엄 · 감성적인', color: '#c0392b', period: '2025.01 · 서귀보감', planning: '100%', design: '100%' },
+  { title: '편집 디자인 01', image: '', category: '편집디자인', catLabel: 'Editorial', brand: '모던 · 클린', color: '#444444', period: '2024.11 · 클라이언트', planning: '100%', design: '100%' },
+  { title: '상세페이지 02',  image: '', category: '상세페이지', catLabel: 'Detail page', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+  { title: '블로그 디자인 01', image: '', category: '블로그디자인', catLabel: 'Blog', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+  { title: '콘텐츠 디자인 01', image: '', category: '콘텐츠디자인', catLabel: 'Contents', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+  { title: '상세페이지 03',  image: '', category: '상세페이지', catLabel: 'Detail page', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+  { title: '로고 디자인 01', image: '', category: '로고디자인', catLabel: 'Logo', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+  { title: '편집 디자인 02', image: '', category: '편집디자인', catLabel: 'Editorial', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+  { title: '상세페이지 04',  image: '', category: '상세페이지', catLabel: 'Detail page', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+  { title: '블로그 디자인 02', image: '', category: '블로그디자인', catLabel: 'Blog', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+  { title: '콘텐츠 디자인 02', image: '', category: '콘텐츠디자인', catLabel: 'Contents', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+];
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+function renderGrid() {
+  portfolioGrid.innerHTML = portfolioItems.map(item => `
+    <div class="work-card" tabindex="0" data-category="${esc(item.category)}"
+         data-title="${esc(item.title)}" data-cat-label="${esc(item.catLabel||'')}"
+         data-brand="${esc(item.brand||'')}" data-planning="${esc(item.planning||'100%')}"
+         data-color="${esc(item.color||'#888')}" data-period="${esc(item.period||'')}"
+         data-design="${esc(item.design||'100%')}">
+      ${item.image
+        ? `<img src="${esc(item.image)}" alt="${esc(item.title)}">`
+        : `<div class="ph ph-sq"></div>`}
+      <div class="work-overlay" aria-hidden="true"><p class="work-overlay-name">${esc(item.title)}</p></div>
+    </div>
+  `).join('');
+  portfolioGrid.querySelectorAll('.work-card').forEach(card => {
+    card.addEventListener('click', () => showProjectDetail(card));
+    card.addEventListener('keydown', e => { if (e.key === 'Enter') showProjectDetail(card); });
+  });
+}
+
+renderGrid();
 
 document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
   const cat = btn.dataset.cat;
