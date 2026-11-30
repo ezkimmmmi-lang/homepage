@@ -40,9 +40,8 @@
       border-bottom: 1px solid var(--border);
       z-index: 999;
     }
-    .nav-logo { font-size: 13px; font-weight: 700; letter-spacing: 0.01em; }
-    .nav-logo .logo-bom { color: #4DB33D; }
-    .nav-logo .logo-sub { font-weight: 300; color: var(--gray-mid); margin-left: 6px; font-size: 11px; letter-spacing: 0.08em; }
+    .nav-logo { display: flex; align-items: center; }
+    .nav-logo img { height: 28px; width: auto; }
     .nav-links { display: flex; gap: 28px; }
     .nav-links a { font-size: 12px; font-weight: 400; color: var(--gray-mid); letter-spacing: 0.04em; transition: color 0.2s; }
     .nav-links a:hover, .nav-links a.active { color: var(--black); }
@@ -290,8 +289,7 @@
       background: var(--black); color: white; padding: 28px var(--px);
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
     }
-    .footer-logo { font-size: 14px; font-weight: 700; }
-    .footer-logo .logo-bom { color: #4DB33D; }
+    .footer-logo img { height: 32px; width: auto; filter: brightness(0) invert(1); }
     .footer-email { font-size: 12px; color: rgba(255,255,255,0.5); }
     .footer-copy  { font-size: 10px; color: rgba(255,255,255,0.3); }
     @media (max-width: 640px) { .site-footer { flex-direction: column; align-items: flex-start; gap: 8px; } }
@@ -307,7 +305,7 @@
 
 <!-- ━━ HEADER ━━ -->
 <header class="site-header" id="site-header">
-  <a href="#home" class="nav-logo">디자인바이<span class="logo-bom">봄</span><span class="logo-sub">봄처럼 따뜻한 디자인</span></a>
+  <a href="#home" class="nav-logo"><img src="logo.png" alt="디자인바이봄"></a>
   <ul class="nav-links">
     <li><a href="#home"      data-nav="home">Home</a></li>
     <li><a href="#about"     data-nav="about">About</a></li>
@@ -552,7 +550,7 @@
 
 <!-- ━━ FOOTER ━━ -->
 <footer class="site-footer">
-  <div class="footer-logo">디자인바이<span class="logo-bom">봄</span></div>
+  <div class="footer-logo"><img src="logo.png" alt="디자인바이봄"></div>
   <div class="footer-email">봄처럼 따뜻한 디자인</div>
   <div class="footer-copy">© 2025 디자인바이봄</div>
 </footer>
