@@ -174,7 +174,7 @@
       border-bottom: 1px solid var(--border);
     }
     .psh-title {
-      font-size: clamp(36px, 4.5vw, 64px);
+      font-size: clamp(44px, 5.5vw, 80px);
       font-weight: 700;
       line-height: 1.1;
       flex: 0 0 32%;
@@ -200,8 +200,12 @@
     }
     .psh-color-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
     .project-images {
-      columns: 2; column-gap: var(--gap);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--gap);
       padding: var(--gap);
+      max-width: 960px;
+      margin: 40px auto 0;
     }
     .project-images .work-card { aspect-ratio: unset; }
     .project-images .ph { aspect-ratio: 4/3; }
