@@ -156,7 +156,7 @@
 
     /* ━━ FILTER BAR ━━ */
     .filter-bar {
-      display: flex; align-items: stretch;
+      display: flex; align-items: stretch; justify-content: center;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       padding: 0 var(--px);
@@ -307,7 +307,7 @@
 
     /* ━━ CONTACT ━━ */
     #contact { padding: 72px var(--px); display: none; }
-    #contact.visible { display: block; }
+    #contact.visible { display: block; padding-top: calc(var(--nav-h) + 56px); min-height: 100vh; }
     .contact-heading {
       font-size: clamp(28px, 3.5vw, 48px); font-weight: 700; line-height: 1.25;
       letter-spacing: -0.02em; margin-bottom: 40px;
