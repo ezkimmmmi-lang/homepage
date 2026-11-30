@@ -53,7 +53,7 @@
     .nav-logo { display: flex; align-items: center; }
     .nav-logo img { height: 72px; width: auto; filter: brightness(0) invert(1); transition: filter 0.3s; }
     .nav-links { display: flex; gap: 28px; }
-    .nav-links a { font-size: 12px; font-weight: 400; color: rgba(255,255,255,0.85); letter-spacing: 0.04em; transition: color 0.2s; }
+    .nav-links a { font-size: 15px; font-weight: 400; color: rgba(255,255,255,0.85); letter-spacing: 0.04em; transition: color 0.2s; }
     .nav-links a:hover, .nav-links a.active { color: #fff; }
     .nav-toggle { display: none; flex-direction: column; gap: 4px; width: 20px; }
     .nav-toggle span { display: block; height: 1px; background: #fff; transition: background 0.3s; }
@@ -78,7 +78,7 @@
       min-height: 100vh;
       display: flex;
       align-items: flex-end;
-      padding: 60px var(--px) 56px;
+      padding: 60px clamp(40px, 7vw, 100px) 120px;
       background: #c9b8a8 center/cover no-repeat;
       overflow: hidden;
     }
