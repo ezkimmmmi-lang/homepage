@@ -190,9 +190,12 @@
     }
     .psh-label {
       display: block;
-      font-size: 14px; font-weight: 700;
+      font-size: 11px; font-weight: 700;
       letter-spacing: 0.10em; text-transform: uppercase;
       color: var(--gray-mid); margin-bottom: 8px;
+    }
+    .psh-label.en {
+      font-size: 14px;
     }
     .psh-value {
       display: block; font-size: 15px;
@@ -728,11 +731,11 @@ function showProjectDetail(card) {
   const d = card.dataset;
   projectTitle.textContent = d.title || card.querySelector('.work-card-title')?.textContent || '';
   projectMeta.innerHTML = `
-    <div><span class="psh-label">CATEGORY</span><span class="psh-value">${d.catLabel || d.category || ''}</span></div>
-    <div><span class="psh-label">BRAND IDENTITY</span><span class="psh-value">${d.brand || ''}</span></div>
+    <div><span class="psh-label en">CATEGORY</span><span class="psh-value">${d.catLabel || d.category || ''}</span></div>
+    <div><span class="psh-label en">BRAND IDENTITY</span><span class="psh-value">${d.brand || ''}</span></div>
     <div><span class="psh-label">기획 기여도</span><span class="psh-value">${d.planning || '100%'}</span></div>
-    <div><span class="psh-label">MAIN COLOR</span><span class="psh-value"><span class="psh-color-dot" style="background:${d.color || '#888'}"></span>${d.color || ''}</span></div>
-    <div><span class="psh-label">WORKING DAY & COMPANY</span><span class="psh-value">${d.period || ''}</span></div>
+    <div><span class="psh-label en">MAIN COLOR</span><span class="psh-value"><span class="psh-color-dot" style="background:${d.color || '#888'}"></span>${d.color || ''}</span></div>
+    <div><span class="psh-label en">WORKING DAY & COMPANY</span><span class="psh-value">${d.period || ''}</span></div>
     <div><span class="psh-label">디자인 기여도</span><span class="psh-value">${d.design || '100%'}</span></div>
   `;
   filterBar.style.display = 'none';
