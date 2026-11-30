@@ -580,22 +580,35 @@ mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   mob.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false');
 }));
 
-/* ── contact: hidden by default, show on Contact click ── */
+/* ── view switching ── */
 const contactSection = document.getElementById('contact');
-function showContact(e) {
-  e.preventDefault();
-  contactSection.classList.add('visible');
-  contactSection.scrollIntoView({ behavior: 'smooth' });
-}
-document.getElementById('nav-contact').addEventListener('click', showContact);
-const mobContact = document.getElementById('mob-contact');
-if (mobContact) mobContact.addEventListener('click', showContact);
-
-/* ── filter bar: hidden by default, show on Portfolio click ── */
+const mainSections = [document.getElementById('home'), document.getElementById('portfolio')];
 const filterBar = document.querySelector('.filter-bar');
 filterBar.style.display = 'none';
 
+function showMainView() {
+  mainSections.forEach(s => s && (s.style.display = ''));
+  contactSection.classList.remove('visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  updateNav();
+}
+function showContactView(e) {
+  e && e.preventDefault();
+  mainSections.forEach(s => s && (s.style.display = 'none'));
+  contactSection.classList.add('visible');
+  window.scrollTo({ top: 0 });
+  header.classList.add('scrolled');
+}
 function showFilterBar() { filterBar.style.display = 'flex'; }
+
+document.getElementById('nav-contact').addEventListener('click', showContactView);
+const mobContact = document.getElementById('mob-contact');
+if (mobContact) mobContact.addEventListener('click', showContactView);
+
+document.querySelector('[data-nav="home"]').addEventListener('click', (e) => { e.preventDefault(); showMainView(); });
+document.querySelector('[data-nav="portfolio"]').addEventListener('click', (e) => {
+  if (contactSection.classList.contains('visible')) { e.preventDefault(); showMainView(); setTimeout(showFilterBar, 100); }
+});
 
 document.getElementById('nav-portfolio').addEventListener('click', showFilterBar);
 const mobPortfolio = document.getElementById('mob-portfolio');
