@@ -734,7 +734,7 @@ const portfolioItems = [
 function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
 
 function renderGrid() {
-  portfolioGrid.innerHTML = portfolioItems.filter(item => item.image).map(item => `
+  portfolioGrid.innerHTML = portfolioItems.filter(item => item.image).slice().reverse().map(item => `
     <div class="work-card" tabindex="0" data-category="${esc(item.category)}"
          data-title="${esc(item.title)}" data-cat-label="${esc(item.catLabel||'')}"
          data-brand="${esc(item.brand||'')}" data-planning="${esc(item.planning||'100%')}"
