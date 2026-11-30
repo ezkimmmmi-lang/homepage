@@ -668,6 +668,7 @@ function showProjectDetail(card) {
   const d = card.dataset;
   const item = portfolioItems.find(p => p.title === d.title);
   projectTitle.textContent = d.title || '';
+  projectTitle.style.color = (d.color || '#000').split('/')[0].trim();
   projectMeta.innerHTML = `
     <div><span class="psh-label en">CATEGORY</span><span class="psh-value">${d.catLabel || d.category || ''}</span></div>
     <div><span class="psh-label en">BRAND IDENTITY</span><span class="psh-value">${d.brand || ''}</span></div>
