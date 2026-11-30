@@ -661,9 +661,12 @@ const projectTitle  = document.getElementById('project-title');
 const projectMeta   = document.getElementById('project-meta');
 const portfolioGrid = document.getElementById('portfolio-grid');
 
+const projectImages = document.getElementById('project-images');
+
 function showProjectDetail(card) {
   const d = card.dataset;
-  projectTitle.textContent = d.title || card.querySelector('.work-card-title')?.textContent || '';
+  const item = portfolioItems.find(p => p.title === d.title);
+  projectTitle.textContent = d.title || '';
   projectMeta.innerHTML = `
     <div><span class="psh-label en">CATEGORY</span><span class="psh-value">${d.catLabel || d.category || ''}</span></div>
     <div><span class="psh-label en">BRAND IDENTITY</span><span class="psh-value">${d.brand || ''}</span></div>
@@ -672,6 +675,13 @@ function showProjectDetail(card) {
     <div><span class="psh-label en">WORKING DAY & COMPANY</span><span class="psh-value">${d.period || ''}</span></div>
     <div><span class="psh-label">디자인 기여도</span><span class="psh-value">${d.design || '100%'}</span></div>
   `;
+  if (item && item.images && item.images.length) {
+    projectImages.innerHTML = item.images.map(src =>
+      `<div class="work-card"><img src="${esc(src)}" alt="${esc(item.title)}"></div>`
+    ).join('');
+  } else {
+    projectImages.innerHTML = `<div class="ph ph-ls" style="aspect-ratio:4/3;min-height:200px">이미지를 등록해 주세요</div>`;
+  }
   filterBar.style.display = 'none';
   portfolioGrid.style.display = 'none';
   projectDetail.classList.add('visible');
@@ -688,24 +698,36 @@ function hideProjectDetail() {
 
 document.getElementById('btn-dots-back').addEventListener('click', hideProjectDetail);
 
-/* ━━ 포트폴리오 데이터 ━━
-   이미지를 추가하려면:
-   1. docs/images/ 폴더에 이미지 파일 업로드
-   2. 아래 배열에 항목 추가: { title, image, category, ... }
-   image 값이 비어 있으면 회색 플레이스홀더가 표시됩니다.
-*/
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   포트폴리오 데이터 등록 방법
+
+   ① docs/images/ 폴더에 이미지 파일 업로드
+   ② 아래 배열에 항목 추가 또는 수정
+
+   각 항목의 필드:
+   - title    : 작품 제목
+   - image    : 썸네일 이미지 경로 (예: 'images/thumb-01.jpg')  ← 비우면 회색 박스
+   - images   : 상세페이지 이미지 경로 배열 (여러 장 가능)        ← 비우면 회색 박스
+   - category : 필터 카테고리 (상세페이지 / 편집디자인 / 블로그디자인 / 콘텐츠디자인 / 로고디자인)
+   - catLabel : 상세에서 보이는 카테고리 영문명
+   - brand    : 브랜드 키워드
+   - color    : 메인 컬러 (#hex)
+   - period   : 작업 기간 · 클라이언트
+   - planning : 기획 기여도
+   - design   : 디자인 기여도
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 const portfolioItems = [
-  { title: '서귀보감 레드향', image: '', category: '상세페이지', catLabel: 'Promotion · Detail page', brand: '제주 · 프리미엄 · 감성적인', color: '#c0392b', period: '2025.01 · 서귀보감', planning: '100%', design: '100%' },
-  { title: '편집 디자인 01', image: '', category: '편집디자인', catLabel: 'Editorial', brand: '모던 · 클린', color: '#444444', period: '2024.11 · 클라이언트', planning: '100%', design: '100%' },
-  { title: '상세페이지 02',  image: '', category: '상세페이지', catLabel: 'Detail page', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
-  { title: '블로그 디자인 01', image: '', category: '블로그디자인', catLabel: 'Blog', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
-  { title: '콘텐츠 디자인 01', image: '', category: '콘텐츠디자인', catLabel: 'Contents', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
-  { title: '상세페이지 03',  image: '', category: '상세페이지', catLabel: 'Detail page', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
-  { title: '로고 디자인 01', image: '', category: '로고디자인', catLabel: 'Logo', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
-  { title: '편집 디자인 02', image: '', category: '편집디자인', catLabel: 'Editorial', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
-  { title: '상세페이지 04',  image: '', category: '상세페이지', catLabel: 'Detail page', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
-  { title: '블로그 디자인 02', image: '', category: '블로그디자인', catLabel: 'Blog', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
-  { title: '콘텐츠 디자인 02', image: '', category: '콘텐츠디자인', catLabel: 'Contents', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+  { title: '서귀보감 레드향', image: '', images: [], category: '상세페이지', catLabel: 'Promotion · Detail page', brand: '제주 · 프리미엄 · 감성적인', color: '#c0392b', period: '2025.01 · 서귀보감', planning: '100%', design: '100%' },
+  { title: '편집 디자인 01', image: '', images: [], category: '편집디자인', catLabel: 'Editorial', brand: '모던 · 클린', color: '#444444', period: '2024.11 · 클라이언트', planning: '100%', design: '100%' },
+  { title: '상세페이지 02',  image: '', images: [], category: '상세페이지', catLabel: 'Detail page', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+  { title: '블로그 디자인 01', image: '', images: [], category: '블로그디자인', catLabel: 'Blog', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+  { title: '콘텐츠 디자인 01', image: '', images: [], category: '콘텐츠디자인', catLabel: 'Contents', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+  { title: '상세페이지 03',  image: '', images: [], category: '상세페이지', catLabel: 'Detail page', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+  { title: '로고 디자인 01', image: '', images: [], category: '로고디자인', catLabel: 'Logo', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+  { title: '편집 디자인 02', image: '', images: [], category: '편집디자인', catLabel: 'Editorial', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+  { title: '상세페이지 04',  image: '', images: [], category: '상세페이지', catLabel: 'Detail page', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+  { title: '블로그 디자인 02', image: '', images: [], category: '블로그디자인', catLabel: 'Blog', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
+  { title: '콘텐츠 디자인 02', image: '', images: [], category: '콘텐츠디자인', catLabel: 'Contents', brand: '', color: '#888888', period: '', planning: '100%', design: '100%' },
 ];
 
 function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
