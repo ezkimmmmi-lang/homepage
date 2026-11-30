@@ -245,15 +245,15 @@
       transform: translateX(-50%); width: 0; height: 2px;
       background: var(--black); transition: width 0.2s;
     }
-    .filter-btn.active { color: var(--black); font-weight: 700; }
-    .filter-btn.active::before { width: 20px; }
+    .filter-btn.active { color: #fff; font-weight: 500; background: #5d4c3f; border-radius: 100px; }
+    .filter-btn.active::before { width: 0; }
     .filter-btn::after {
       content: ''; position: absolute; bottom: 0; left: 50%;
       transform: translateX(-50%); width: 0; height: 2px;
-      background: var(--gray-dark); transition: width 0.2s;
+      background: #5d4c3f; transition: width 0.2s;
     }
-    .filter-btn:hover::after { width: 60%; }
-    .filter-btn:hover { color: var(--black); }
+    .filter-btn:not(.active):hover::after { width: 60%; }
+    .filter-btn:not(.active):hover { color: #5d4c3f; }
 
     /* ━━ MASONRY GRID ━━ */
     .portfolio-grid {
