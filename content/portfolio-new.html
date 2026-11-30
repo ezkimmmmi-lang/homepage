@@ -708,9 +708,15 @@ document.querySelector('[data-nav="portfolio"]').addEventListener('click', (e) =
   if (contactSection.classList.contains('visible')) { e.preventDefault(); showMainView(); setTimeout(showFilterBar, 100); }
 });
 
-document.getElementById('nav-portfolio').addEventListener('click', showFilterBar);
+document.getElementById('nav-portfolio').addEventListener('click', () => {
+  if (projectDetail && projectDetail.classList.contains('visible')) { hideProjectDetail(); }
+  else { filterBar.style.display = 'flex'; }
+});
 const mobPortfolio = document.getElementById('mob-portfolio');
-if (mobPortfolio) mobPortfolio.addEventListener('click', showFilterBar);
+if (mobPortfolio) mobPortfolio.addEventListener('click', () => {
+  if (projectDetail && projectDetail.classList.contains('visible')) { hideProjectDetail(); }
+  else { filterBar.style.display = 'flex'; }
+});
 
 /* ── project detail ── */
 const projectDetail = document.getElementById('project-detail');
